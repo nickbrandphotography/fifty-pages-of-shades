@@ -3,6 +3,7 @@ import { listArtworks, registerStoreEnabled } from "@/lib/register-store";
 import { listEnquiries } from "@/lib/enquiries";
 import ArtworkRegister from "@/components/ArtworkRegister";
 import EnquiryList from "@/components/EnquiryList";
+import { listLinkStats } from "@/lib/tracking";
 
 // Password-protected by middleware.ts.
 export const dynamic = "force-dynamic";
@@ -14,6 +15,8 @@ export default async function AdminPage() {
   const [records, enquiries] = registerStoreEnabled
     ? await Promise.all([listArtworks().catch(fail), listEnquiries().catch(fail)])
     : [[], []];
+  const opens = registerStoreEnabled ? await listLinkStats().catch(() => []) : [];
+  const fmt = (t: number) => t ? new Date(t).toLocaleString("en-AU", { timeZone: "Australia/Sydney", dateStyle: "medium", timeStyle: "short" }) : "—";
   if (!registerStoreEnabled) error = "Storage isn’t connected yet, so nothing can be saved. Connect the Upstash database to this project in Vercel → Storage, then redeploy.";
   return (
     <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
@@ -22,6 +25,7 @@ export default async function AdminPage() {
         <nav className="flex gap-4 text-sm text-ink/60">
           <a href="#enquiries" className="underline">Enquiries ({enquiries.filter(e => e.status === "new").length} new)</a>
           <a href="#register" className="underline">Artwork Register ({records.length})</a>
+          <a href="#opens" className="underline">PDF opens ({opens.length})</a>
         </nav>
       </header>
       <div id="enquiries"><EnquiryList initial={enquiries} /></div>
@@ -29,6 +33,29 @@ export default async function AdminPage() {
         <h2 className="font-serif text-2xl text-ink">Artwork Register</h2>
         <ArtworkRegister initial={records} thumbs={{}} error={error} />
       </div>
+      <section id="opens" className="mt-14">
+        <h2 className="font-serif text-2xl text-ink">Outreach PDF opens</h2>
+        <p className="mt-1 text-sm text-ink/60">
+          Fifty Pages of Shades links only (Ritushka’s are on ritushka.com/admin). Opens are counted only
+          from a real browser. “Link checks” include automatic scans by the recipient’s email security,
+          so a check without an open usually means nobody has looked yet.
+        </p>
+        {opens.length === 0 ? (
+          <p className="mt-4 text-sm text-ink/60">No tracked links opened yet.</p>
+        ) : (
+          <table className="mt-4 w-full text-left text-sm">
+            <thead className="text-ink/60"><tr><th className="py-2 pr-4">Recipient</th><th className="pr-4">Opens</th><th className="pr-4">First opened</th><th className="pr-4">Last opened</th><th>Link checks</th></tr></thead>
+            <tbody>
+              {opens.map(o => (
+                <tr key={o.code} className="border-t border-line">
+                  <td className="py-2 pr-4">{o.label.replace(/\s*\(Fifty Pages\)\s*$/, "")}</td><td className="pr-4">{o.opens}</td>
+                  <td className="pr-4">{fmt(o.firstOpen)}</td><td className="pr-4">{fmt(o.lastOpen)}</td><td>{o.hits}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
     </div>
   );
 }
