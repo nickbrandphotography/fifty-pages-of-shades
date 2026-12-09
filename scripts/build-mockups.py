@@ -83,9 +83,10 @@ def file_hash(path):
     return h.hexdigest()[:16]
 
 
-def pick_rooms(artworks, scenes):
-    """Three rooms per work, each a different kind, spread across the library."""
-    used, picks = {}, {}
+def pick_rooms(artworks, scenes, used=None):
+    """Three rooms per work, each a different kind, spread across the library.
+    `used` counts rooms already taken by works that keep theirs (see --only)."""
+    used, picks = dict(used or {}), {}
     order = sorted(artworks, key=lambda a: (-default_size(a)[0] * default_size(a)[1], a['slug']))
     for a in order:
         w, h = default_size(a)
@@ -163,12 +164,32 @@ ROOM_WORDS = {
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--force', action='store_true')
+    ap.add_argument('--only', help='comma-separated artwork slugs: refresh just these works; every '
+                    'other work keeps its rooms and records (used by publish-from-register.py)')
     args = ap.parse_args()
 
     scenes = [s for s in json.load(open(SCENES_JSON, encoding='utf-8'))['scenes'] if s.get('active', True)]
     artworks = json.load(open('data/catalog.json', encoding='utf-8'))['artworks']
     manifest = json.load(open(MANIFEST, encoding='utf-8')) if os.path.exists(MANIFEST) else {}
-    picks = pick_rooms(artworks, scenes)
+    only = set(filter(None, (args.only or '').split(','))) if args.only is not None else None
+    kept = []
+    if only is not None:
+        before = json.load(open(DATA, encoding='utf-8')) if os.path.exists(DATA) else []
+        kept = [m for m in before if m['artworkSlug'] not in only]
+        by_id = {sc['id']: sc for sc in scenes}
+        picks = {}
+        for slug in only:      # a work already on the site keeps its rooms
+            ids = [m['sceneId'] for m in before if m['artworkSlug'] == slug]
+            if ids and all(i in by_id for i in ids):
+                picks[slug] = [by_id[i] for i in ids]
+        used = {}
+        for m in kept:
+            used[m['sceneId']] = used.get(m['sceneId'], 0) + 1
+        fresh = [a for a in artworks if a['slug'] in only and a['slug'] not in picks]
+        picks.update(pick_rooms(fresh, scenes, used))
+        artworks = [a for a in artworks if a['slug'] in only]
+    else:
+        picks = pick_rooms(artworks, scenes)
     os.makedirs(OUT_DIR, exist_ok=True)
 
     records, rendered, skipped, failed = [], 0, 0, 0
@@ -212,6 +233,7 @@ def main():
             })
 
     json.dump(manifest, open(MANIFEST, 'w', encoding='utf-8'), indent=1, sort_keys=True)
+    records = sorted(kept + records, key=lambda m: m['artworkSlug'])   # stable: rooms keep their order
     json.dump(records, open(DATA, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     print(f"rendered {rendered}, unchanged {skipped}, failed {failed}; {len(records)} mock-ups")
 

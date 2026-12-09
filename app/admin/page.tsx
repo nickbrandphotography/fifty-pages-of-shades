@@ -4,6 +4,8 @@ import { listEnquiries } from "@/lib/enquiries";
 import ArtworkRegister from "@/components/ArtworkRegister";
 import EnquiryList from "@/components/EnquiryList";
 import { listLinkStats } from "@/lib/tracking";
+import published from "@/data/register-published.json";
+import type { PublishedState } from "@/lib/publish-state";
 
 // Password-protected by middleware.ts.
 export const dynamic = "force-dynamic";
@@ -31,7 +33,7 @@ export default async function AdminPage() {
       <div id="enquiries"><EnquiryList initial={enquiries} /></div>
       <div id="register" className="mt-14">
         <h2 className="font-serif text-2xl text-ink">Artwork Register</h2>
-        <ArtworkRegister initial={records} thumbs={{}} error={error} />
+        <ArtworkRegister initial={records} thumbs={{}} error={error} published={published as PublishedState} />
       </div>
       <section id="opens" className="mt-14">
         <h2 className="font-serif text-2xl text-ink">Outreach PDF opens</h2>

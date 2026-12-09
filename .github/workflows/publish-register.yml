@@ -1,0 +1,75 @@
+# Runs when "Publish to website" is pressed in the Artwork Register at /admin
+# (app/api/admin/publish/route.ts sends a repository_dispatch with a gzipped
+# snapshot of the register's public columns). Updates photos, text and new
+# works with their room mock-ups, commits, and Vercel redeploys from the push.
+name: Publish register
+
+on:
+  repository_dispatch:
+    types: [publish-register]
+
+concurrency:
+  group: publish-register
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # The room photos and mock-up renderer are shared with the Ritushka site
+      # (scripts/build-mockups.py reads them through MOCKUP_LIBRARY).
+      - uses: actions/checkout@v4
+        with:
+          repository: nickbrandphotography/Ritushka-artist-site
+          path: mockup-library
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /mockups/scenes.json
+            /mockups/scenes/
+            /mockups/frame-oak.png
+            /scripts/mockup_engine.py
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install image tools
+        run: pip install pillow pillow-heif numpy
+
+      - name: Unpack register snapshot
+        env:
+          SNAPSHOT: ${{ github.event.client_payload.snapshot }}
+        run: |
+          python - <<'PY'
+          import base64, gzip, os
+          data = gzip.decompress(base64.b64decode(os.environ['SNAPSHOT']))
+          open(os.path.join(os.environ['RUNNER_TEMP'], 'register.json'), 'wb').write(data)
+          PY
+
+      - name: Publish changes
+        id: publish
+        env:
+          BASELINE: ${{ github.event.client_payload.baseline }}
+          MOCKUP_LIBRARY: ${{ github.workspace }}/mockup-library
+        run: python scripts/publish-from-register.py "$RUNNER_TEMP/register.json" ${BASELINE:+--baseline}
+
+      - name: Commit and push
+        env:
+          SUMMARY: ${{ steps.publish.outputs.summary }}
+        run: |
+          git add -A data public/artworks public/mockups scripts/mockups-manifest.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed on the site."
+            exit 0
+          fi
+          [ -n "$SUMMARY" ] || SUMMARY="baseline recorded"
+          git -c user.name=nickbrandphotography \
+              -c user.email=286170417+nickbrandphotography@users.noreply.github.com \
+              commit -m "Publish from Artwork Register: $SUMMARY"
+          git push

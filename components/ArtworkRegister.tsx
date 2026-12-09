@@ -1,6 +1,9 @@
 'use client';
-import { useMemo, useState } from 'react';
-import { registerSections, type RegisterField } from '@/lib/register-fields';
+import { useEffect, useMemo, useState } from 'react';
+import { upload as blobUpload } from '@vercel/blob/client';
+import PublishButton from './PublishButton';
+import { registerSections, registerFields, type RegisterField } from '@/lib/register-fields';
+import { LABELS, publishLabel, type PublishLabel, type PublishedState } from '@/lib/publish-state';
 
 type Rec = Record<string, string>;
 const IMAGE_FIELD = 'Image URLs';
@@ -27,6 +30,28 @@ async function decode(file: File): Promise<{ src: CanvasImageSource; width: numb
   }
 }
 
+const EXT_TYPES: Record<string, string> = {
+  jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', heic: 'image/heic',
+  heif: 'image/heif', tif: 'image/tiff', tiff: 'image/tiff', gif: 'image/gif', avif: 'image/avif',
+};
+/** Browsers often leave HEIC (and other) files untyped; go by the extension then. */
+const typeOf = (f: File) => (f.type && f.type !== 'application/octet-stream' ? f.type
+  : EXT_TYPES[(f.name.split('.').pop() || '').toLowerCase()] || 'application/octet-stream');
+
+/** Rejects if `p` hasn't settled within `ms` (a stuck decode or upload must not hang the page). */
+function withTimeout<T>(p: Promise<T>, ms: number, what: string): Promise<T> {
+  return new Promise((ok, fail) => {
+    const t = setTimeout(() => fail(new Error(`${what} timed out`)), ms);
+    p.then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); fail(e); });
+  });
+}
+
+function Badge({ label }: { label?: PublishLabel }) {
+  if (!label) return null;
+  const l = LABELS[label];
+  return <span title={l.hint} className={`inline-block whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-normal ${l.tone}`}>{l.text}</span>;
+}
+
 /** Resize a photo in the browser to max 2400 px on the long side, as JPEG. */
 async function resize(file: File): Promise<Blob> {
   const img = await decode(file);
@@ -38,7 +63,7 @@ async function resize(file: File): Promise<Blob> {
   return new Promise((ok, fail) => canvas.toBlob(b => (b ? ok(b) : fail(new Error('resize failed'))), 'image/jpeg', 0.88));
 }
 
-export default function ArtworkRegister({ initial, thumbs, error }: { initial: Rec[]; thumbs: Record<string, string>; error?: string }) {
+export default function ArtworkRegister({ initial, thumbs, error, published = {} }: { initial: Rec[]; thumbs: Record<string, string>; error?: string; published?: PublishedState }) {
   const [rows, setRows] = useState<Rec[]>(initial);
   const [q, setQ] = useState('');
   const [status, setStatus] = useState('all');
@@ -46,8 +71,15 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState('');
   const [msg, setMsg] = useState(error || '');
+  const [labels, setLabels] = useState<Record<string, PublishLabel>>({});
+  useEffect(() => {
+    let live = true;
+    Promise.all(rows.map(async r => [r['Artwork ID'], await publishLabel(r, published)] as const))
+      .then(pairs => { if (live) setLabels(Object.fromEntries(pairs)); });
+    return () => { live = false; };
+  }, [rows, published]);
 
-  const statuses = registerSections[0].fields.find(f => f.key === 'Status')?.options || [];
+  const statuses = registerFields.find(f => f.key === 'Status')?.options || [];
   const filtered = useMemo(() => rows.filter(r =>
     (status === 'all' || r['Status'] === status) &&
     (!q || Object.values(r).join(' ').toLowerCase().includes(q.toLowerCase()))
@@ -92,40 +124,77 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
 
   async function upload(files: FileList | null) {
     if (!files?.length || !edit) return;
+    const id = (edit['Artwork ID'] || 'new').replace(/[^A-Za-z0-9-]/g, '') || 'new';
+    const list = Array.from(files);
     const urls: string[] = [];
-    for (const f of Array.from(files)) {
-      setBusy(`Uploading ${f.name}…`);
-      let jpeg: Blob;
+    let originals = 0;
+    for (const [n, f] of list.entries()) {
+      const label = `photo ${n + 1} of ${list.length} (${f.name})`;
+      setMsg('');
+      setBusy(`Preparing ${label}…`);
+      let url = '';
+      // 1. Usual route: shrink in the browser to 2400 px, then upload (fast, small).
       try {
-        jpeg = await resize(f);
+        const jpeg = await withTimeout(resize(f), 30000, 'reading the photo');
+        setBusy(`Uploading ${label}…`);
+        const fd = new FormData();
+        fd.append('file', new File([jpeg], f.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }));
+        fd.append('id', id);
+        const ctl = new AbortController();
+        const t = setTimeout(() => ctl.abort(), 90000);
+        const res = await fetch('/api/admin/artworks/upload/', { method: 'POST', body: fd, credentials: 'same-origin', signal: ctl.signal })
+          .finally(() => clearTimeout(t));
+        if (res.status === 401) {
+          setBusy('');
+          setMsg('Your login has expired — reload the page, sign in again, then add the photo again.');
+          return;
+        }
+        const json = await res.json().catch(() => ({}));
+        if (json.ok) url = json.url;
+        else if (json.error === 'blob-not-configured') {
+          setBusy('');
+          setMsg('Photo storage isn’t set up yet: connect a Blob store to this project in Vercel → Storage, then redeploy.');
+          return;
+        } else console.error('[upload] resized upload failed', res.status, json);
       } catch (err) {
-        console.error('[upload] could not read', f.name, f.type, err);
-        setBusy('');
-        setMsg(/\.(heic|heif)$/i.test(f.name) || /hei[cf]/i.test(f.type)
-          ? `“${f.name}” is a HEIC photo, which this browser can’t read. Open this page in Safari, or export the photo as JPEG first (in Photos: File → Export → Export 1 Photo → JPEG).`
-          : `“${f.name}” couldn’t be read as a photo (${f.type || 'unknown type'}). Try exporting it as a JPEG first.`);
-        return;
+        console.error('[upload] could not shrink or upload', f.name, f.type, f.size, err);
       }
-      const fd = new FormData();
-      fd.append('file', new File([jpeg], f.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }));
-      fd.append('id', edit['Artwork ID'] || 'new');
-      const res = await fetch('/api/admin/artworks/upload/', { method: 'POST', body: fd, credentials: 'same-origin' })
-        .catch(() => null);
-      const json = res ? await res.json().catch(() => ({})) : { error: 'network' };
-      if (!json.ok) {
-        setBusy('');
-        setMsg(json.error === 'blob-not-configured'
-          ? 'Photo storage isn’t set up yet: connect a Blob store to this project in Vercel → Storage, then redeploy.'
-          : `Upload failed: ${json.error || res?.status}${res?.status === 401 ? ' — your login has expired; reload the page and sign in again.' : ''}`);
-        return;
+      // 2. Fallback: send the original straight to photo storage. The publish
+      //    step resizes it (and converts HEIC) when it goes on the website.
+      if (!url) {
+        try {
+          setBusy(`Uploading ${label} — sending the original, this can take a minute…`);
+          const ctl = new AbortController();
+          const t = setTimeout(() => ctl.abort(), 300000);
+          const name = f.name.replace(/[^A-Za-z0-9.-]+/g, '-').toLowerCase().slice(-80) || 'photo.jpg';
+          const blob = await blobUpload(`artworks/${id}/${name}`, f, {
+            access: 'public',
+            handleUploadUrl: '/api/admin/artworks/upload-token/',
+            contentType: typeOf(f),
+            multipart: f.size > 8 * 1024 * 1024,
+            abortSignal: ctl.signal,
+            onUploadProgress: p => setBusy(`Uploading ${label}… ${Math.round(p.percentage)}%`),
+          }).finally(() => clearTimeout(t));
+          url = blob.url;
+          originals++;
+        } catch (err) {
+          console.error('[upload] original upload failed', f.name, err);
+          setBusy('');
+          setMsg(`“${f.name}” didn’t upload (${(err as Error)?.message || 'unknown error'}). Check the internet connection and try again; if it keeps failing, export the photo as a JPEG first.`);
+          if (urls.length) break;
+          return;
+        }
       }
-      urls.push(json.url);
+      urls.push(url);
     }
     setBusy('');
-    const all = [...(edit[IMAGE_FIELD] || '').split('\n').filter(Boolean), ...urls];
-    setEdit(e => ({ ...(e || {}), [IMAGE_FIELD]: all.join('\n'), 'Number of Images': String(all.length) }));
+    if (!urls.length) return;
+    // A new photo goes first: the first uploaded photo is the one the website uses.
+    const all = [...urls, ...(edit[IMAGE_FIELD] || '').split('\n').filter(Boolean)];
+    setEdit(e => ({ ...(e || {}), [IMAGE_FIELD]: all.join('\n') }));
     setDirty(true);
-    setMsg(`${urls.length} photo${urls.length > 1 ? 's' : ''} added — click Save to keep ${urls.length > 1 ? 'them' : 'it'}.`);
+    setMsg(`${urls.length} photo${urls.length > 1 ? 's' : ''} added — click Save to keep ${urls.length > 1 ? 'them' : 'it'}, then Publish to website.`
+      + (originals ? ' (Sent as the original file; if the preview doesn’t show in this browser, it will still go on the website when you publish.)' : ''));
   }
 
   async function seed() {
@@ -174,7 +243,7 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
       <div>
         <div className="sticky top-0 z-10 -mx-5 flex flex-wrap items-center justify-between gap-3 border-b border-line bg-paper px-5 py-3 sm:-mx-8 sm:px-8">
           <button className="text-sm text-ink/70 underline" onClick={() => { if (!dirty || confirm('Discard your unsaved changes?')) { setEdit(null); setDirty(false); setMsg(''); } }}>← All artworks</button>
-          <h2 className="font-serif text-2xl text-ink">{edit['Title'] || 'New artwork'} {edit['Artwork ID'] && <span className="text-base text-ink/60">{edit['Artwork ID']}</span>}</h2>
+          <h2 className="font-serif text-2xl text-ink">{edit['Title'] || 'New artwork'} {edit['Artwork ID'] && <span className="text-base text-ink/60">{edit['Artwork ID']}</span>} <Badge label={labels[edit['Artwork ID']]} /></h2>
           <div className="flex gap-2">
             {rows.some(r => r['Artwork ID'] === edit['Artwork ID']) && <button onClick={remove} className="rounded-md border border-red-300 px-4 py-2 text-sm text-red-800">Delete</button>}
             <button onClick={save} disabled={!!busy} className="rounded-md bg-ink px-5 py-2 text-sm text-white disabled:opacity-50">{dirty || !rows.some(r => r['Artwork ID'] === edit['Artwork ID']) ? 'Save' : 'Saved'}</button>
@@ -183,6 +252,7 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
         {notice}
         <section className="mt-6">
           <h3 className="font-serif text-xl text-ink">Photos</h3>
+          <p className="mt-1 text-xs text-ink/60">The first uploaded photo is the one the website uses, as it is: crop it to the image first. Square or landscape only.</p>
           <div className="mt-3 flex flex-wrap items-end gap-3">
             {siteThumb && !images.length && <img src={siteThumb} alt="" className="h-28 w-auto rounded border border-line" title="Photo currently on the website" />}
             {images.map(u => (
@@ -222,6 +292,7 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
         <button onClick={() => open(null)} className="rounded-md bg-ink px-4 py-2 text-sm text-white">+ Add artwork</button>
         <a href="/api/admin/artworks/export/" className="rounded-md border border-ink/30 px-4 py-2 text-sm text-ink">Download spreadsheet</a>
       </div>
+      <div className="mt-4"><PublishButton /></div>
       {notice}
       <p className="mt-3 text-sm text-ink/65">{filtered.length} shown</p>
       {rows.length === 0 ? (
@@ -231,13 +302,14 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
         </div>
       ) : (
         <table className="mt-4 w-full text-left text-sm">
-          <thead className="text-ink/65"><tr><th className="py-2 pr-3" /><th className="pr-3">ID</th><th className="pr-3">Title</th><th className="pr-3">Status</th><th className="pr-3">Size</th><th className="pr-3">Price</th><th>Editions left</th></tr></thead>
+          <thead className="text-ink/65"><tr><th className="py-2 pr-3" /><th className="pr-3">ID</th><th className="pr-3">Title</th><th className="pr-3">Website</th><th className="pr-3">Status</th><th className="pr-3">Size</th><th className="pr-3">Price</th><th>Editions left</th></tr></thead>
           <tbody>
             {filtered.map(r => (
               <tr key={r['Artwork ID']} onClick={() => open(r)} className="cursor-pointer border-t border-line hover:bg-line/40">
                 <td className="py-2 pr-3">{thumbOf(r) ? <img src={thumbOf(r)} alt="" className="h-12 w-16 rounded object-cover" /> : <div className="h-12 w-16 rounded bg-line" />}</td>
                 <td className="pr-3 text-ink/70">{r['Artwork ID']}</td>
                 <td className="pr-3 font-medium text-ink">{r['Title']}</td>
+                <td className="pr-3"><Badge label={labels[r['Artwork ID']]} /></td>
                 <td className="pr-3">{r['Status']}</td>
                 <td className="pr-3">{size(r)}</td>
                 <td className="pr-3">{r['Retail Price (AUD)'] ? `A$${Number(r['Retail Price (AUD)']).toLocaleString()}` : ''}</td>
@@ -248,7 +320,7 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
         </table>
       )}
       <p className="mt-8 text-xs text-ink/60">
-        Status, Edition Size and Editions Sold go live on the website when you save (it can take a minute to show): set Status to Sold Out, or record every edition as sold, to close an edition; Reserved shows it as reserved. Prices come from the size and frame price table, not from here. New works and other changes still need Claude to sync them.</p>
+        Status, Edition Size and Editions Sold go live on the website when you save (it can take a minute to show): set Status to Sold Out, or record every edition as sold, to close an edition; Reserved shows it as reserved. Prices come from the size and frame price table, not from here. New photos, titles, stories, sizes and new works go live when you press Publish to website (a new work needs a title and a photo; Work in Progress or Archived keeps it off the site).</p>
     </div>
   );
 }

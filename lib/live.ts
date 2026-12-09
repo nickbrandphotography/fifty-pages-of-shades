@@ -10,12 +10,15 @@
 // revalidateTag + revalidatePath so pages regenerate on their next visit. If
 // the register can't be read, or has no row for a work, catalog.json is used.
 import { artworks } from "@/lib/catalog";
+import published from "@/data/register-published.json";
 
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 export const REGISTER_TAG = "register";
 
-const FIELDS = ["Website Slug / URL", "Status", "Edition Size", "Editions Sold"] as const;
+const FIELDS = ["Website Slug / URL", "Status", "Edition Size", "Editions Sold", "Artwork ID"] as const;
+// Works added by "Publish to website" have no Website Slug in the register; the publish state knows theirs.
+const publishedSlug = (id?: string) => (id ? (published as Record<string, { slug?: string }>)[id]?.slug : undefined);
 type Row = Partial<Record<(typeof FIELDS)[number], string>>;
 
 async function cachedPipeline(commands: (string | number)[][]): Promise<any[]> {
@@ -41,7 +44,8 @@ async function readRegister(): Promise<Map<string, Row>> {
     if (!Array.isArray(vals)) continue;
     const row: Row = {};
     FIELDS.forEach((f, j) => { if (vals[j] != null && String(vals[j]).trim() !== "") row[f] = String(vals[j]).trim(); });
-    const slug = (row["Website Slug / URL"] || "").replace(/^\/?artworks\//, "").replace(/\/+$/, "").replace(/^\//, "");
+    const slug = (row["Website Slug / URL"] || "").replace(/^\/?artworks\//, "").replace(/\/+$/, "").replace(/^\//, "")
+      || publishedSlug(row["Artwork ID"]);
     if (slug) out.set(slug, row);
   }
   return out;
