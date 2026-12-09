@@ -66,5 +66,40 @@
  "FPS-017": {
   "text": "4de0ca09c39c7039",
   "image": null
+ },
+ "FPS-018": {
+  "text": "8bad905207ebfcec",
+  "image": "https://qeqr622vetsbqq8v.public.blob.vercel-storage.com/artworks/FPS-018/-s4a7467-kCoFp20tw9sp3RsQBNzGANk3kNSpoO.jpg",
+  "slug": "the-distance-between-two-horizons"
+ },
+ "FPS-019": {
+  "text": "5625e51fae700b4b",
+  "image": "https://qeqr622vetsbqq8v.public.blob.vercel-storage.com/artworks/FPS-019/-s4a7557-3qyGsacKX7zC8DsMHqRPu9QmceRrLy.jpg",
+  "slug": "eclipse"
+ },
+ "FPS-020": {
+  "text": "daf2b55aa6dc1cc6",
+  "image": "https://qeqr622vetsbqq8v.public.blob.vercel-storage.com/artworks/FPS-020/-s4a9264-VoKyn0vTDCYLF3JfoeHE1D5jDDBZsv.jpg",
+  "slug": "where-shadow-comes-to-rest"
+ },
+ "FPS-021": {
+  "text": "257094cb8e7b4d4b",
+  "image": "https://qeqr622vetsbqq8v.public.blob.vercel-storage.com/artworks/FPS-021/-s4a9281-r5qmDA6aTTsYKs53HnXQS7xT8mSdAv.jpg",
+  "slug": "the-ridge-where-light-lingers"
+ },
+ "FPS-022": {
+  "text": "681602c81f96fb39",
+  "image": "https://qeqr622vetsbqq8v.public.blob.vercel-storage.com/artworks/FPS-022/-s4a9288-hCTTH1HwAjWCCC2ZGb6Hbzz0sBGEQs.jpg",
+  "slug": "the-silence-between-two-curves"
+ },
+ "FPS-023": {
+  "text": "0d8ddeca5f09447d",
+  "image": "https://qeqr622vetsbqq8v.public.blob.vercel-storage.com/artworks/FPS-023/-s4a9367-j8ytzuIZ14AjE9GrU2OJm2HE5Oquly.jpg",
+  "slug": "the-line-where-dawn-settles"
+ },
+ "FPS-024": {
+  "text": "3ac5d0420276769c",
+  "image": "https://qeqr622vetsbqq8v.public.blob.vercel-storage.com/artworks/FPS-024/-s4a9418-l2Bv87qEPQQtFtE1TErqCZer9JxY8x.jpg",
+  "slug": "the-curve-that-carries-the-light"
  }
 }

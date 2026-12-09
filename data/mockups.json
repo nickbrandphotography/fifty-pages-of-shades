@@ -66,6 +66,39 @@
   "alt": "Canyon Carved Into the Landscape of the Body by Nick Brand in an oak shadow frame, hanging in a study, shown at 180 x 120 cm"
  },
  {
+  "slug": "eclipse-in-heritage-hallway",
+  "artworkSlug": "eclipse",
+  "sceneId": "heritage-hallway",
+  "room": "Hallway",
+  "image": "/mockups/eclipse-in-heritage-hallway.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "120 x 120 cm",
+  "alt": "Eclipse by Nick Brand in an oak shadow frame, hanging in a hallway, shown at 120 x 120 cm"
+ },
+ {
+  "slug": "eclipse-in-japanese-restaurant",
+  "artworkSlug": "eclipse",
+  "sceneId": "japanese-restaurant",
+  "room": "Restaurant",
+  "image": "/mockups/eclipse-in-japanese-restaurant.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "120 x 120 cm",
+  "alt": "Eclipse by Nick Brand in an oak shadow frame, hanging in a restaurant, shown at 120 x 120 cm"
+ },
+ {
+  "slug": "eclipse-in-hotel-suite-bedroom",
+  "artworkSlug": "eclipse",
+  "sceneId": "hotel-suite-bedroom",
+  "room": "Bedroom",
+  "image": "/mockups/eclipse-in-hotel-suite-bedroom.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "120 x 120 cm",
+  "alt": "Eclipse by Nick Brand in an oak shadow frame, hanging in a bedroom, shown at 120 x 120 cm"
+ },
+ {
   "slug": "hidden-seams-in-heritage-hallway",
   "artworkSlug": "hidden-seams",
   "sceneId": "heritage-hallway",
@@ -297,6 +330,72 @@
   "alt": "The Crease That Deepens When No One Is Watching by Nick Brand in an oak shadow frame, hanging in a hotel lobby, shown at 120 x 120 cm"
  },
  {
+  "slug": "the-curve-that-carries-the-light-in-limestone-hotel-lobby",
+  "artworkSlug": "the-curve-that-carries-the-light",
+  "sceneId": "limestone-hotel-lobby",
+  "room": "Hotel Lobby",
+  "image": "/mockups/the-curve-that-carries-the-light-in-limestone-hotel-lobby.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "180 x 120 cm",
+  "alt": "The Curve That Carries the Light by Nick Brand in an oak shadow frame, hanging in a hotel lobby, shown at 180 x 120 cm"
+ },
+ {
+  "slug": "the-curve-that-carries-the-light-in-warehouse-gallery",
+  "artworkSlug": "the-curve-that-carries-the-light",
+  "sceneId": "warehouse-gallery",
+  "room": "Gallery",
+  "image": "/mockups/the-curve-that-carries-the-light-in-warehouse-gallery.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "180 x 120 cm",
+  "alt": "The Curve That Carries the Light by Nick Brand in an oak shadow frame, hanging in a gallery, shown at 180 x 120 cm"
+ },
+ {
+  "slug": "the-curve-that-carries-the-light-in-wine-bar-banquette",
+  "artworkSlug": "the-curve-that-carries-the-light",
+  "sceneId": "wine-bar-banquette",
+  "room": "Restaurant",
+  "image": "/mockups/the-curve-that-carries-the-light-in-wine-bar-banquette.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "180 x 120 cm",
+  "alt": "The Curve That Carries the Light by Nick Brand in an oak shadow frame, hanging in a restaurant, shown at 180 x 120 cm"
+ },
+ {
+  "slug": "the-distance-between-two-horizons-in-white-gallery-wall",
+  "artworkSlug": "the-distance-between-two-horizons",
+  "sceneId": "white-gallery-wall",
+  "room": "Gallery",
+  "image": "/mockups/the-distance-between-two-horizons-in-white-gallery-wall.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "180 x 120 cm",
+  "alt": "The Distance Between Two Horizons by Nick Brand in an oak shadow frame, hanging in a gallery, shown at 180 x 120 cm"
+ },
+ {
+  "slug": "the-distance-between-two-horizons-in-architect-studio-entry",
+  "artworkSlug": "the-distance-between-two-horizons",
+  "sceneId": "architect-studio-entry",
+  "room": "Office Reception",
+  "image": "/mockups/the-distance-between-two-horizons-in-architect-studio-entry.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "180 x 120 cm",
+  "alt": "The Distance Between Two Horizons by Nick Brand in an oak shadow frame, hanging in an office reception, shown at 180 x 120 cm"
+ },
+ {
+  "slug": "the-distance-between-two-horizons-in-art-deco-hotel-lounge",
+  "artworkSlug": "the-distance-between-two-horizons",
+  "sceneId": "art-deco-hotel-lounge",
+  "room": "Hotel Lobby",
+  "image": "/mockups/the-distance-between-two-horizons-in-art-deco-hotel-lounge.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "180 x 120 cm",
+  "alt": "The Distance Between Two Horizons by Nick Brand in an oak shadow frame, hanging in a hotel lobby, shown at 180 x 120 cm"
+ },
+ {
   "slug": "the-line-that-holds-the-dark-in-calm-living-room",
   "artworkSlug": "the-line-that-holds-the-dark",
   "sceneId": "calm-living-room",
@@ -328,6 +427,39 @@
   "height": 1208,
   "sizeLabel": "120 x 120 cm",
   "alt": "The Line That Holds the Dark by Nick Brand in an oak shadow frame, hanging in a boardroom, shown at 120 x 120 cm"
+ },
+ {
+  "slug": "the-line-where-dawn-settles-in-blue-study",
+  "artworkSlug": "the-line-where-dawn-settles",
+  "sceneId": "blue-study",
+  "room": "Study",
+  "image": "/mockups/the-line-where-dawn-settles-in-blue-study.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "180 x 120 cm",
+  "alt": "The Line Where Dawn Settles by Nick Brand in an oak shadow frame, hanging in a study, shown at 180 x 120 cm"
+ },
+ {
+  "slug": "the-line-where-dawn-settles-in-boutique-hotel-lounge",
+  "artworkSlug": "the-line-where-dawn-settles",
+  "sceneId": "boutique-hotel-lounge",
+  "room": "Hotel Lobby",
+  "image": "/mockups/the-line-where-dawn-settles-in-boutique-hotel-lounge.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "180 x 120 cm",
+  "alt": "The Line Where Dawn Settles by Nick Brand in an oak shadow frame, hanging in a hotel lobby, shown at 180 x 120 cm"
+ },
+ {
+  "slug": "the-line-where-dawn-settles-in-calm-living-room",
+  "artworkSlug": "the-line-where-dawn-settles",
+  "sceneId": "calm-living-room",
+  "room": "Living Room",
+  "image": "/mockups/the-line-where-dawn-settles-in-calm-living-room.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "180 x 120 cm",
+  "alt": "The Line Where Dawn Settles by Nick Brand in an oak shadow frame, hanging in a living room, shown at 180 x 120 cm"
  },
  {
   "slug": "the-meeting-of-two-quiet-planes-in-coastal-bedroom",
@@ -429,6 +561,39 @@
   "alt": "The Place Where Skin Forgets It Ends by Nick Brand in an oak shadow frame, hanging in an office reception, shown at 150 x 150 cm"
  },
  {
+  "slug": "the-ridge-where-light-lingers-in-coastal-living-room",
+  "artworkSlug": "the-ridge-where-light-lingers",
+  "sceneId": "coastal-living-room",
+  "room": "Living Room",
+  "image": "/mockups/the-ridge-where-light-lingers-in-coastal-living-room.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "180 x 120 cm",
+  "alt": "The Ridge Where Light Lingers by Nick Brand in an oak shadow frame, hanging in a living room, shown at 180 x 120 cm"
+ },
+ {
+  "slug": "the-ridge-where-light-lingers-in-green-study",
+  "artworkSlug": "the-ridge-where-light-lingers",
+  "sceneId": "green-study",
+  "room": "Study",
+  "image": "/mockups/the-ridge-where-light-lingers-in-green-study.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "180 x 120 cm",
+  "alt": "The Ridge Where Light Lingers by Nick Brand in an oak shadow frame, hanging in a study, shown at 180 x 120 cm"
+ },
+ {
+  "slug": "the-ridge-where-light-lingers-in-harbourside-boardroom",
+  "artworkSlug": "the-ridge-where-light-lingers",
+  "sceneId": "harbourside-boardroom",
+  "room": "Boardroom",
+  "image": "/mockups/the-ridge-where-light-lingers-in-harbourside-boardroom.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "180 x 120 cm",
+  "alt": "The Ridge Where Light Lingers by Nick Brand in an oak shadow frame, hanging in a boardroom, shown at 180 x 120 cm"
+ },
+ {
   "slug": "the-shadow-beneath-the-reach-in-architect-studio-entry",
   "artworkSlug": "the-shadow-beneath-the-reach",
   "sceneId": "architect-studio-entry",
@@ -460,6 +625,39 @@
   "height": 1208,
   "sizeLabel": "180 x 130 cm",
   "alt": "The Shadow Beneath the Reach by Nick Brand in an oak shadow frame, hanging in a study, shown at 180 x 130 cm"
+ },
+ {
+  "slug": "the-silence-between-two-curves-in-skylit-hallway",
+  "artworkSlug": "the-silence-between-two-curves",
+  "sceneId": "skylit-hallway",
+  "room": "Hallway",
+  "image": "/mockups/the-silence-between-two-curves-in-skylit-hallway.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "120 x 180 cm",
+  "alt": "The Silence Between Two Curves by Nick Brand in an oak shadow frame, hanging in a hallway, shown at 120 x 180 cm"
+ },
+ {
+  "slug": "the-silence-between-two-curves-in-studio-reception",
+  "artworkSlug": "the-silence-between-two-curves",
+  "sceneId": "studio-reception",
+  "room": "Office Reception",
+  "image": "/mockups/the-silence-between-two-curves-in-studio-reception.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "120 x 180 cm",
+  "alt": "The Silence Between Two Curves by Nick Brand in an oak shadow frame, hanging in an office reception, shown at 120 x 180 cm"
+ },
+ {
+  "slug": "the-silence-between-two-curves-in-heritage-gallery",
+  "artworkSlug": "the-silence-between-two-curves",
+  "sceneId": "heritage-gallery",
+  "room": "Gallery",
+  "image": "/mockups/the-silence-between-two-curves-in-heritage-gallery.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "120 x 180 cm",
+  "alt": "The Silence Between Two Curves by Nick Brand in an oak shadow frame, hanging in a gallery, shown at 120 x 180 cm"
  },
  {
   "slug": "the-slow-rise-of-the-back-in-coastal-living-room",
@@ -526,6 +724,39 @@
   "height": 1208,
   "sizeLabel": "180 x 120 cm",
   "alt": "The Soft Angle by Nick Brand in an oak shadow frame, hanging in a boardroom, shown at 180 x 120 cm"
+ },
+ {
+  "slug": "where-shadow-comes-to-rest-in-penthouse-living-room",
+  "artworkSlug": "where-shadow-comes-to-rest",
+  "sceneId": "penthouse-living-room",
+  "room": "Penthouse",
+  "image": "/mockups/where-shadow-comes-to-rest-in-penthouse-living-room.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "120 x 180 cm",
+  "alt": "Where Shadow Comes to Rest by Nick Brand in an oak shadow frame, hanging in a penthouse, shown at 120 x 180 cm"
+ },
+ {
+  "slug": "where-shadow-comes-to-rest-in-warehouse-gallery",
+  "artworkSlug": "where-shadow-comes-to-rest",
+  "sceneId": "warehouse-gallery",
+  "room": "Gallery",
+  "image": "/mockups/where-shadow-comes-to-rest-in-warehouse-gallery.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "120 x 180 cm",
+  "alt": "Where Shadow Comes to Rest by Nick Brand in an oak shadow frame, hanging in a gallery, shown at 120 x 180 cm"
+ },
+ {
+  "slug": "where-shadow-comes-to-rest-in-skylit-hallway",
+  "artworkSlug": "where-shadow-comes-to-rest",
+  "sceneId": "skylit-hallway",
+  "room": "Hallway",
+  "image": "/mockups/where-shadow-comes-to-rest-in-skylit-hallway.jpg",
+  "width": 1800,
+  "height": 1208,
+  "sizeLabel": "120 x 180 cm",
+  "alt": "Where Shadow Comes to Rest by Nick Brand in an oak shadow frame, hanging in a hallway, shown at 120 x 180 cm"
  },
  {
   "slug": "where-the-body-ends-and-atmosphere-begins-in-warehouse-apartment",

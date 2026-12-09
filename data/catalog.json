@@ -356,6 +356,153 @@
         "h": 1800
       },
       "alt": "A long low curve like a dune ridge, fine texture catching low light against black."
+    },
+    {
+      "slug": "the-distance-between-two-horizons",
+      "title": "The Distance Between Two Horizons",
+      "image": "/artworks/the-distance-between-two-horizons.jpg",
+      "thumb": "/artworks/the-distance-between-two-horizons-thumb.jpg",
+      "collection": "fifty-pages-of-shades",
+      "editionSize": 50,
+      "editionsSold": 0,
+      "status": "available",
+      "size": "200 x 100 cm",
+      "orientation": "landscape",
+      "price": 0,
+      "medium": "B&W photograph on canvas",
+      "description": "Two ridges of skin lying parallel in the dark, the night held quietly between them.",
+      "featured": false,
+      "pixels": {
+        "w": 1800,
+        "h": 1200
+      },
+      "alt": "Abstract black-and-white study of light, shadow and form."
+    },
+    {
+      "slug": "eclipse",
+      "title": "Eclipse",
+      "image": "/artworks/eclipse.jpg",
+      "thumb": "/artworks/eclipse-thumb.jpg",
+      "collection": "fifty-pages-of-shades",
+      "editionSize": 50,
+      "editionsSold": 0,
+      "status": "available",
+      "size": "120 x 120 cm",
+      "orientation": "square",
+      "price": 0,
+      "medium": "B&W photograph on canvas",
+      "description": "Three curves of the body closing around the dark, and one blade of light slipping through the gap.",
+      "featured": false,
+      "pixels": {
+        "w": 1800,
+        "h": 1800
+      },
+      "alt": "Abstract black-and-white study of light, shadow and form."
+    },
+    {
+      "slug": "where-shadow-comes-to-rest",
+      "title": "Where Shadow Comes to Rest",
+      "image": "/artworks/where-shadow-comes-to-rest.jpg",
+      "thumb": "/artworks/where-shadow-comes-to-rest-thumb.jpg",
+      "collection": "fifty-pages-of-shades",
+      "editionSize": 50,
+      "editionsSold": 0,
+      "status": "available",
+      "size": "100 x 200 cm",
+      "orientation": "portrait",
+      "price": 0,
+      "medium": "B&W photograph on canvas",
+      "description": "Light pooling softly on skin before sliding away into the dark, unhurried as a held breath.",
+      "featured": false,
+      "pixels": {
+        "w": 1201,
+        "h": 1800
+      },
+      "alt": "Abstract black-and-white study of light, shadow and form."
+    },
+    {
+      "slug": "the-ridge-where-light-lingers",
+      "title": "The Ridge Where Light Lingers",
+      "image": "/artworks/the-ridge-where-light-lingers.jpg",
+      "thumb": "/artworks/the-ridge-where-light-lingers-thumb.jpg",
+      "collection": "fifty-pages-of-shades",
+      "editionSize": 50,
+      "editionsSold": 0,
+      "status": "available",
+      "size": "200 x 100 cm",
+      "orientation": "landscape",
+      "price": 0,
+      "medium": "B&W photograph on canvas",
+      "description": "A ridge of skin catching the last of the light, every fine hair lit like grass on a hillside at dusk.",
+      "featured": false,
+      "pixels": {
+        "w": 1800,
+        "h": 1201
+      },
+      "alt": "Abstract black-and-white study of light, shadow and form."
+    },
+    {
+      "slug": "the-silence-between-two-curves",
+      "title": "The Silence Between Two Curves",
+      "image": "/artworks/the-silence-between-two-curves.jpg",
+      "thumb": "/artworks/the-silence-between-two-curves-thumb.jpg",
+      "collection": "fifty-pages-of-shades",
+      "editionSize": 50,
+      "editionsSold": 0,
+      "status": "available",
+      "size": "100 x 200 cm",
+      "orientation": "portrait",
+      "price": 0,
+      "medium": "B&W photograph on canvas",
+      "description": "Two curves leaning toward each other, the shadow between them deep enough to keep a secret.",
+      "featured": false,
+      "pixels": {
+        "w": 1201,
+        "h": 1800
+      },
+      "alt": "Abstract black-and-white study of light, shadow and form."
+    },
+    {
+      "slug": "the-line-where-dawn-settles",
+      "title": "The Line Where Dawn Settles",
+      "image": "/artworks/the-line-where-dawn-settles.jpg",
+      "thumb": "/artworks/the-line-where-dawn-settles-thumb.jpg",
+      "collection": "fifty-pages-of-shades",
+      "editionSize": 50,
+      "editionsSold": 0,
+      "status": "available",
+      "size": "200 x 100 cm",
+      "orientation": "landscape",
+      "price": 0,
+      "medium": "B&W photograph on canvas",
+      "description": "A single edge of skin strung with beads of light, like dew on a grass stem before sunrise.",
+      "featured": false,
+      "pixels": {
+        "w": 1800,
+        "h": 1201
+      },
+      "alt": "Abstract black-and-white study of light, shadow and form."
+    },
+    {
+      "slug": "the-curve-that-carries-the-light",
+      "title": "The Curve That Carries the Light",
+      "image": "/artworks/the-curve-that-carries-the-light.jpg",
+      "thumb": "/artworks/the-curve-that-carries-the-light-thumb.jpg",
+      "collection": "fifty-pages-of-shades",
+      "editionSize": 50,
+      "editionsSold": 0,
+      "status": "available",
+      "size": "200 x 100 cm",
+      "orientation": "landscape",
+      "price": 0,
+      "medium": "B&W photograph on canvas",
+      "description": "A sweep of skin bending like a wave about to break, its crest dusted with light.",
+      "featured": false,
+      "pixels": {
+        "w": 1800,
+        "h": 1201
+      },
+      "alt": "Abstract black-and-white study of light, shadow and form."
     }
   ],
   "collections": [
@@ -364,7 +511,7 @@
       "title": "Fifty Pages of Shades",
       "tagline": "The Art of the Unseen Form.",
       "intro": "Contemporary black-and-white abstract photographic art by Nick Brand, exploring form, texture, light and shadow.",
-      "count": 17
+      "count": 24
     }
   ]
 }
