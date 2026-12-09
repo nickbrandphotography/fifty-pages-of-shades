@@ -30,7 +30,7 @@ Image optimisation (AVIF/WebP, responsive srcset) is handled automatically by Ve
 - **Available Works** gallery with live filter (collection / shape / price)
 - **Journal** with article template + 3 starter posts (BlogPosting schema)
 - **Collector Guide, Investment, Large Scale Art, Commissions, Corporate Art, FAQ, Glossary** (FAQ + DefinedTerm schema)
-- **Artwork detail** (×17) — floating ⇄ in-frame preview, live **size + frame** configurator with pricing,
+- **Artwork detail** (one per work) — floating ⇄ in-frame preview, live **size + frame** configurator with pricing,
   story, specs, related works, VisualArtwork + Breadcrumb schema
 - **About Nick Brand**, **Trade Program**, **Contact** (enquiry prefilled from the configurator)
 - `sitemap.xml`, `robots.txt`, Organization / WebSite / Person / VisualArtwork / CollectionPage schema
