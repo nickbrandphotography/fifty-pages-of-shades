@@ -1,9 +1,9 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { upload as blobUpload } from '@vercel/blob/client';
-import PublishButton from './PublishButton';
+import PublishButton, { type PublishStatus } from './PublishButton';
 import { registerSections, registerFields, type RegisterField } from '@/lib/register-fields';
-import { LABELS, publishLabel, type PublishLabel, type PublishedState } from '@/lib/publish-state';
+import { LABELS, displayLabel, type PublishLabel, type PublishedState } from '@/lib/publish-state';
 
 type Rec = Record<string, string>;
 const IMAGE_FIELD = 'Image URLs';
@@ -46,6 +46,15 @@ function withTimeout<T>(p: Promise<T>, ms: number, what: string): Promise<T> {
   });
 }
 
+/** After a save the site's pages are marked out of date and rebuild on their next visit,
+ *  and that first visit can still get the previous version. Visiting the pages that list
+ *  works by status once, straight away, means real visitors get the new one. */
+function warmPages() {
+  for (const p of ['/', '/artworks/', '/collections/fifty-pages-of-shades/']) {
+    setTimeout(() => fetch(p, { cache: 'no-store', credentials: 'omit' }).catch(() => null), 1500);
+  }
+}
+
 function Badge({ label }: { label?: PublishLabel }) {
   if (!label) return null;
   const l = LABELS[label];
@@ -72,12 +81,15 @@ export default function ArtworkRegister({ initial, thumbs, error, published = {}
   const [busy, setBusy] = useState('');
   const [msg, setMsg] = useState(error || '');
   const [labels, setLabels] = useState<Record<string, PublishLabel>>({});
+  const [pub, setPub] = useState<PublishStatus>({ running: false, live: null, head: null });
   useEffect(() => {
     let live = true;
-    Promise.all(rows.map(async r => [r['Artwork ID'], await publishLabel(r, published)] as const))
-      .then(pairs => { if (live) setLabels(Object.fromEntries(pairs)); });
+    const shown = pub.live || published;
+    Promise.all(rows.map(async r => [r['Artwork ID'], await displayLabel(r, shown, pub.head, pub.running)] as const))
+      .then(pairs => { if (live) setLabels(Object.fromEntries(pairs)); })
+      .catch(() => {});
     return () => { live = false; };
-  }, [rows, published]);
+  }, [rows, published, pub]);
 
   const statuses = registerFields.find(f => f.key === 'Status')?.options || [];
   const filtered = useMemo(() => rows.filter(r =>
@@ -105,6 +117,7 @@ export default function ArtworkRegister({ initial, thumbs, error, published = {}
     setBusy('');
     if (!json.ok) { setMsg(`Not saved: ${json.error || res.status}`); return; }
     const saved: Rec = json.artwork;
+    warmPages();
     setRows(rs => {
       const i = rs.findIndex(r => r['Artwork ID'] === saved['Artwork ID']);
       const next = i >= 0 ? rs.map((r, j) => (j === i ? saved : r)) : [...rs, saved];
@@ -292,7 +305,7 @@ export default function ArtworkRegister({ initial, thumbs, error, published = {}
         <button onClick={() => open(null)} className="rounded-md bg-ink px-4 py-2 text-sm text-white">+ Add artwork</button>
         <a href="/api/admin/artworks/export/" className="rounded-md border border-ink/30 px-4 py-2 text-sm text-ink">Download spreadsheet</a>
       </div>
-      <div className="mt-4"><PublishButton /></div>
+      <div className="mt-4"><PublishButton onStatus={setPub} /></div>
       {notice}
       <p className="mt-3 text-sm text-ink/65">{filtered.length} shown</p>
       {rows.length === 0 ? (

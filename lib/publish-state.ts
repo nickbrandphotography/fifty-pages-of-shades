@@ -13,7 +13,7 @@ const KEEP_OFF = ['work in progress', 'archived'];
 const IMAGE_HOST = /^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\//;
 
 export type PublishedState = Record<string, { text: string; image: string | null; slug?: string }>;
-export type PublishLabel = 'live' | 'changed' | 'new' | 'incomplete' | 'hidden';
+export type PublishLabel = 'live' | 'changed' | 'new' | 'incomplete' | 'hidden' | 'publishing' | 'deploying';
 
 type Rec = Record<string, string>;
 
@@ -65,10 +65,22 @@ export async function publishLabel(r: Rec, state: PublishedState): Promise<Publi
   return (await textSig(r)) === s.text ? 'live' : 'changed';
 }
 
+/** The label to show, given the publish button's latest status: a pending change shows
+ *  "Publishing…" while the publish runs, and "Going live…" once it is published but the
+ *  website is still rebuilding (`head` has it, `live` — this deployment — doesn't yet). */
+export async function displayLabel(r: Rec, live: PublishedState, head: PublishedState | null, running: boolean): Promise<PublishLabel> {
+  const base = await publishLabel(r, live);
+  if (base !== 'changed' && base !== 'new') return base;
+  if (head && (await publishLabel(r, head)) === 'live') return 'deploying';
+  return running ? 'publishing' : base;
+}
+
 export const LABELS: Record<PublishLabel, { text: string; tone: string; hint: string }> = {
   live: { text: 'On website', tone: 'bg-emerald-50 text-emerald-900 border-emerald-200', hint: 'The website matches the register.' },
   changed: { text: 'Not published', tone: 'bg-amber-50 text-amber-900 border-amber-300', hint: 'Has photo or text changes the website doesn’t show yet — press Publish to website.' },
   new: { text: 'New — not published', tone: 'bg-amber-50 text-amber-900 border-amber-300', hint: 'Will be added to the website when you press Publish to website.' },
   incomplete: { text: 'Needs a photo', tone: 'bg-line/60 text-ink/80 border-line', hint: 'Add a photo before it can go on the website.' },
+  publishing: { text: 'Publishing…', tone: 'bg-sky-50 text-sky-900 border-sky-200', hint: 'Being published now.' },
+  deploying: { text: 'Going live…', tone: 'bg-sky-50 text-sky-900 border-sky-200', hint: 'Published. The website is rebuilding and will show it within a few minutes.' },
   hidden: { text: 'Kept off website', tone: 'bg-line/60 text-ink/70 border-line', hint: 'Status is Work in Progress or Archived.' },
 };
