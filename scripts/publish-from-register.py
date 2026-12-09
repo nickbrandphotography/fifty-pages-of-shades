@@ -11,8 +11,7 @@ register's public columns; this script then:
   * updates a work's title, story, medium and default size when those columns change;
   * adds works that are in the register but not yet on the site. They need a
     title and an uploaded photo; Status "Work in Progress" or "Archived" keeps a
-    work off the site. Portrait photos are skipped (the site's size ladder is for
-    square and landscape works);
+    work off the site. Square, landscape and portrait photos all work;
   * renders three room mock-ups for new works (and re-renders a work's mock-ups when
     its photo or size changed), leaving every other work's rooms alone.
 
@@ -95,7 +94,7 @@ def size_label(text):
     if len(nums) < 2:
         return None
     w, h = (int(round(float(n))) for n in nums[:2])
-    return f'{max(w, h)} x {min(w, h)} cm' if w and h else None
+    return f'{w} x {h} cm' if w and h else None
 
 
 def medium_of(rec):
@@ -118,8 +117,6 @@ def save_photo(url, slug):
     with urllib.request.urlopen(url, timeout=60) as r:
         im = Image.open(io.BytesIO(r.read()))
     im = ImageOps.exif_transpose(im).convert('RGB')
-    if im.width / im.height < 0.95:
-        raise ValueError('portrait')
     big = im.copy()
     big.thumbnail((MAIN_EDGE, MAIN_EDGE), Image.LANCZOS)
     big.save(f'public/artworks/{slug}.jpg', quality=90, optimize=True, progressive=True)
@@ -129,8 +126,13 @@ def save_photo(url, slug):
     return {'w': big.width, 'h': big.height}
 
 
+def shape_of(pixels):
+    ratio = pixels['w'] / pixels['h']             # as shapeOf() in lib/pricing.ts
+    return 'landscape' if ratio >= 1.05 else 'square' if ratio > 1 / 1.05 else 'portrait'
+
+
 def default_size(pixels):
-    return '120 x 120 cm' if pixels['w'] / pixels['h'] < 1.05 else '200 x 100 cm'
+    return {'square': '120 x 120 cm', 'landscape': '200 x 100 cm', 'portrait': '100 x 200 cm'}[shape_of(pixels)]
 
 
 def write_json(path, data):
@@ -180,8 +182,7 @@ def main():
                 pixels = save_photo(img, slug)
             except ValueError as e:
                 print(f'   skip new {rid} {title}: {e}')
-                changes.append(f'{title} not added (portrait photo)' if str(e) == 'portrait'
-                               else f'{title} not added ({e})')
+                changes.append(f'{title} not added ({e})')
                 continue
             a = {
                 'slug': slug, 'title': title, 'image': f'/artworks/{slug}.jpg',
@@ -190,7 +191,7 @@ def main():
                 'editionsSold': int(float(val(r, 'Editions Sold') or 0)),
                 'status': status_of(r),
                 'size': size_label(val(r, 'Standard Size WxH (cm)')) or default_size(pixels),
-                'orientation': 'square' if pixels['w'] / pixels['h'] < 1.05 else 'landscape',
+                'orientation': shape_of(pixels),
                 'price': 0, 'medium': medium_of(r),
                 'description': val(r, 'Description / Story') or '',
                 'featured': False, 'pixels': pixels, 'alt': DEFAULT_ALT,
@@ -206,7 +207,7 @@ def main():
         if img and img != prev.get('image'):
             try:
                 a['pixels'] = save_photo(img, a['slug'])
-                a['orientation'] = 'square' if a['pixels']['w'] / a['pixels']['h'] < 1.05 else 'landscape'
+                a['orientation'] = shape_of(a['pixels'])
                 did.append('photo')
             except ValueError as e:
                 changes.append(f"{a['title']}: photo not used ({e})")

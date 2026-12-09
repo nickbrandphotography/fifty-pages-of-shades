@@ -252,7 +252,7 @@ export default function ArtworkRegister({ initial, thumbs, error, published = {}
         {notice}
         <section className="mt-6">
           <h3 className="font-serif text-xl text-ink">Photos</h3>
-          <p className="mt-1 text-xs text-ink/60">The first uploaded photo is the one the website uses, as it is: crop it to the image first. Square or landscape only.</p>
+          <p className="mt-1 text-xs text-ink/60">The first uploaded photo is the one the website uses, as it is: crop it to the image first.</p>
           <div className="mt-3 flex flex-wrap items-end gap-3">
             {siteThumb && !images.length && <img src={siteThumb} alt="" className="h-28 w-auto rounded border border-line" title="Photo currently on the website" />}
             {images.map(u => (

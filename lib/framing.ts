@@ -65,7 +65,7 @@ const round50 = (n: number) => Math.round(n / 50) * 50;
 
 export function sizesForFinish(pixels: { w: number; h: number }, finish: Finish): Dim[] {
   const all = ladderFor(pixels);
-  return finish === "canvas" ? all : all.filter((d) => d.w <= PAPER_MAX_LONG_EDGE);
+  return finish === "canvas" ? all : all.filter((d) => Math.max(d.w, d.h) <= PAPER_MAX_LONG_EDGE);
 }
 
 /** Outside size of the finished piece in cm, frame included. */
@@ -88,14 +88,14 @@ export function outerSize(c: Config): { w: number; h: number } {
 export function priceFor(c: Config): number {
   const { w, h } = c.size;
   const base = unframedPrice(w, h);
-  if (c.finish === "canvas") return c.moulding === "none" ? base : base + frameUplift(w);
+  if (c.finish === "canvas") return c.moulding === "none" ? base : base + frameUplift(Math.max(w, h));
 
   const m = matFor(c);
   const ow = w + 2 * m, oh = h + 2 * m;
   const glass = GLASS.find((g) => g.id === c.glass) ?? GLASS[0];
   const matCost = m > 0 ? ((2 * (ow + oh)) / 100) * MAT_PER_METRE : 0;
   const glassCost = ((ow * oh) / 10000) * glass.perM2;
-  return round50(base * PAPER_FACTOR + frameUplift(ow) + matCost + glassCost);
+  return round50(base * PAPER_FACTOR + frameUplift(Math.max(ow, oh)) + matCost + glassCost);
 }
 
 /** Plain-English description used in the enquiry. */

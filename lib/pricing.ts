@@ -45,13 +45,24 @@ export const frameUplift = (longEdge: number) => (longEdge <= 90 ? 150 : longEdg
 
 export type Dim = { w: number; h: number; label: string };
 
-/** Sizes for a work, from its pixel proportions. Width is the long edge. */
-export function ladderFor(pixels: { w: number; h: number }): Dim[] {
+export type Shape = "square" | "landscape" | "portrait";
+
+/** Within 5% of square counts as square; otherwise the long side decides. */
+export function shapeOf(pixels: { w: number; h: number }): Shape {
   const ratio = pixels.w / pixels.h;
-  const square = ratio < 1.05;
-  return (square ? LADDER_SQUARE : LADDER_LANDSCAPE).map((long) => {
-    const short = square ? long : Math.round(long / ratio / 5) * 5;
-    return { w: long, h: short, label: `${long} x ${short} cm` };
+  return ratio >= 1.05 ? "landscape" : ratio > 1 / 1.05 ? "square" : "portrait";
+}
+
+/** Sizes for a work, from its pixel proportions, as width x height. Portrait works use the
+ *  landscape ladder for their height, so an upright work is offered in the same long edges. */
+export function ladderFor(pixels: { w: number; h: number }): Dim[] {
+  const shape = shapeOf(pixels);
+  const ratio = pixels.w / pixels.h;
+  return (shape === "square" ? LADDER_SQUARE : LADDER_LANDSCAPE).map((long) => {
+    const short = shape === "square" ? long
+      : Math.round((shape === "landscape" ? long / ratio : long * ratio) / 5) * 5;
+    const [w, h] = shape === "portrait" ? [short, long] : [long, short];
+    return { w, h, label: `${w} x ${h} cm` };
   });
 }
 
@@ -60,7 +71,7 @@ export function rowsFor(pixels: { w: number; h: number }): PriceRow[] {
   for (const d of ladderFor(pixels)) {
     const base = unframedPrice(d.w, d.h);
     for (const frame of FRAMES) {
-      rows.push({ size: d.label, frame, price: frame.startsWith("No frame") ? base : base + frameUplift(d.w), status: "CONFIRMED" });
+      rows.push({ size: d.label, frame, price: frame.startsWith("No frame") ? base : base + frameUplift(Math.max(d.w, d.h)), status: "CONFIRMED" });
     }
   }
   return rows;

@@ -54,14 +54,21 @@ LADDER_SQUARE = [60, 80, 100, 120, 150, 180, 200]
 LADDER_LANDSCAPE = [90, 120, 150, 180, 210, 240, 300]
 
 
+def shape_of(px):
+    ratio = px['w'] / px['h']                     # as shapeOf() in lib/pricing.ts
+    return 'landscape' if ratio >= 1.05 else 'square' if ratio > 1 / 1.05 else 'portrait'
+
+
 def ladder_for(px):
+    """(width, height) in cm for each size, as ladderFor() in lib/pricing.ts."""
     ratio = px['w'] / px['h']
-    square = ratio < 1.05
+    shape = shape_of(px)
     out = []
-    for long in (LADDER_SQUARE if square else LADDER_LANDSCAPE):
+    for long in (LADDER_SQUARE if shape == 'square' else LADDER_LANDSCAPE):
         # JS Math.round rounds halves up
-        short = long if square else int((long / ratio / 5) + 0.5) * 5
-        out.append((long, short))
+        short = long if shape == 'square' else int(((long / ratio) if shape == 'landscape'
+                                                    else (long * ratio)) / 5 + 0.5) * 5
+        out.append((short, long) if shape == 'portrait' else (long, short))
     return out
 
 

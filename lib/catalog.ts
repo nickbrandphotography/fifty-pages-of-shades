@@ -1,11 +1,11 @@
 import data from "@/data/catalog.json";
-import { FRAMES, closestSize, rowsFor, type PriceRow } from "@/lib/pricing";
+import { FRAMES, closestSize, rowsFor, shapeOf, type PriceRow } from "@/lib/pricing";
 
 export type { PriceRow };
 export type Artwork = {
   slug: string; title: string; image: string; thumb: string;
   collection: string; editionSize: number; editionsSold: number;
-  status: string; size: string; orientation: "landscape" | "square";
+  status: string; size: string; orientation: "landscape" | "square" | "portrait";
   price: number; medium: string; description: string; featured: boolean;
   pixels: { w: number; h: number };
   alt: string;
@@ -22,7 +22,7 @@ const enrich = (a: Artwork): Artwork => {
   const rows = rowsFor(a.pixels);
   return {
     ...a,
-    orientation: a.pixels.w / a.pixels.h < 1.05 ? "square" : "landscape",
+    orientation: shapeOf(a.pixels),
     size: closestSize(a.pixels, a.size).label,
     price: Math.min(...rows.map((r) => r.price)),
   };

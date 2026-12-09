@@ -33,6 +33,8 @@ export default function GalleryFilter({ artworks, collections }: {
         <button className={pill(orient === "all")} onClick={() => setOrient("all")}>Any shape</button>
         <button className={pill(orient === "landscape")} onClick={() => setOrient("landscape")}>Landscape</button>
         <button className={pill(orient === "square")} onClick={() => setOrient("square")}>Square</button>
+        {artworks.some((a) => a.orientation === "portrait") &&
+          <button className={pill(orient === "portrait")} onClick={() => setOrient("portrait")}>Portrait</button>}
         <span className="ml-auto" />
         <select value={sort} onChange={(e) => setSort(e.target.value)}
           className="border border-line bg-paper px-3 py-1.5 text-xs uppercase tracking-widest2 text-ink/70">
