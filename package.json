@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "data": "node scripts/build-data.mjs",
+    "predev": "node scripts/build-image-variants.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/build-image-variants.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
@@ -13,7 +15,8 @@
     "@vercel/blob": "2.8.2",
     "next": "15.1.11",
     "react": "19.0.0",
-    "react-dom": "19.0.0"
+    "react-dom": "19.0.0",
+    "sharp": "^0.33.5"
   },
   "devDependencies": {
     "@types/node": "22.10.5",
