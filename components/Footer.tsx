@@ -2,16 +2,16 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 
 const cols: { head: string; links: [string, string][] }[] = [
-  { head: "Explore", links: [["Collections", "/collections"], ["Available Works", "/artworks"], ["Large Scale Art", "/large-scale-art"], ["Journal", "/journal"]] },
+  { head: "Explore", links: [["Works", "/artworks"], ["Collections", "/collections"], ["The Book", "/book"], ["Large Scale Art", "/large-scale-art"], ["Journal", "/journal"]] },
   { head: "Trade", links: [["Designer Program", "/for-designers"], ["Corporate Art", "/for-designers/corporate-art"], ["Healthcare Art", "/healthcare-art"], ["Commissions", "/commissions"], ["Collection PDF", "/Fifty-Pages-of-Shades-Nick-Brand-Collection.pdf"]] },
   { head: "Collectors", links: [["Collector Guide", "/collectors/collector-guide"], ["Investment", "/collectors/investment-in-photographic-art"], ["FAQ", "/resources/faq"], ["Glossary", "/resources/glossary"]] },
-  { head: "Studio", links: [["About", "/about"], ["Exhibitions", "/about/exhibitions"], ["Contact", "/contact"]] },
+  { head: "Studio", links: [["About", "/about"], ["Visit", "/about/exhibitions"], ["Instagram", "https://www.instagram.com/fiftypagesofshades/"], ["Contact", "/contact"]] },
 ];
 
 export default function Footer() {
   const n = site.nita;
   return (
-    <footer className="mt-28 border-t border-line bg-paper">
+    <footer className="border-t border-line bg-paper">
       <div className="mx-auto grid max-w-content gap-10 px-5 py-16 md:grid-cols-6 md:px-10">
         <div className="md:col-span-2">
           <div className="font-serif text-2xl">Fifty Pages of Shades</div>
@@ -31,7 +31,7 @@ export default function Footer() {
             <ul className="space-y-2 text-ink/70">
               {c.links.map(([label, href]) => (
                 <li key={href}>
-                  {href.endsWith(".pdf")
+                  {href.endsWith(".pdf") || href.startsWith("http")
                     ? <a href={href} target="_blank" rel="noopener">{label}</a>
                     : <Link href={href}>{label}</Link>}
                 </li>

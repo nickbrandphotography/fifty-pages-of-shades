@@ -4,6 +4,7 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import GuessSignup from "@/components/GuessSignup";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
 
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AnnouncementBar />
         <Header />
         <main>{children}</main>
+        <GuessSignup />
         <Footer />
       </body>
     </html>
