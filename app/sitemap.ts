@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fixed = [
     "", "/collections", "/artworks", "/book", "/view-on-your-wall","/large-scale-art", "/for-designers", "/for-designers/corporate-art", "/healthcare-art",
     "/commissions", "/collectors/collector-guide", "/collectors/investment-in-photographic-art", "/resources/faq",
-    "/resources/glossary", "/journal", "/about", "/about/exhibitions", "/contact",
+    "/resources/glossary", "/journal", "/about", "/about/exhibitions", "/contact", "/shipping",
     ...(press.length ? ["/about/press"] : []),
     ...(awards.length ? ["/about/awards-and-recognition"] : []),
     ...(testimonials.length ? ["/testimonials"] : []),
