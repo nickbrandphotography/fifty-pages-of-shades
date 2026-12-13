@@ -7,7 +7,7 @@ import { featured, altFor } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "The Book: Fifty Pages of Shades by Nick Brand",
-  description: "Fifty Pages of Shades is becoming a book: black-and-white photographs of one woman, made with one light, by Sydney photographer Nick Brand. Join the waitlist for first access to preorders.",
+  description: "Fifty Pages of Shades is becoming a book: black-and-white photographs of one woman, made with one light, by Sydney photographer Nick Brand. Join the waitlist for first access to the preorder.",
 };
 
 const editions = [
@@ -24,7 +24,7 @@ export default function BookPage() {
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Book" }]} />
       <div className="grid items-start gap-14 md:grid-cols-[1.1fr_1fr]">
         <div>
-          <div className="eyebrow mb-3">Coming in 2027</div>
+          <div className="eyebrow mb-3">In the making</div>
           <h1 className="font-serif text-5xl leading-tight">Fifty Pages of Shades, the book</h1>
           <p className="mt-6 font-serif text-2xl leading-relaxed text-ink/85">
             Fifty photographs of one woman, made with one light. The photographer won&rsquo;t tell you what you&rsquo;re looking at.
@@ -36,8 +36,8 @@ export default function BookPage() {
               they show, and that is the point.
             </p>
             <p>
-              The book gathers the whole series, page by page, as it was always meant to be seen. Preorders open in
-              early 2027. People on the waitlist hear first, before the preorder is announced anywhere else.
+              The book gathers the whole series, page by page, as it was always meant to be seen. The size of the first
+              edition depends on how many people join the waitlist. People on the waitlist hear first, before the preorder is announced anywhere else.
             </p>
           </div>
           <div className="mt-8">
