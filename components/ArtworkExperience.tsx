@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { Artwork, PriceRow, altFor, formatAUD } from "@/lib/catalog";
 import { liveSupported, startLive, type LiveStart } from "@/lib/liveStart";
 import type { LiveWork } from "@/components/LiveWall";
+import { PAPER_FROM } from "@/lib/paperPrints";
 
 const LiveWall = dynamic(() => import("@/components/LiveWall"), { ssr: false });
 
@@ -124,6 +125,9 @@ export default function ArtworkExperience({
             {frame.startsWith("No frame") ? "Gallery-wrapped canvas, ready to hang." : "Price includes framing and ready-to-hang wiring."}
           </div>
           <div className="mt-1 text-xs text-stone">Other sizes and bespoke dimensions are available on request.</div>
+          <a href="#paper-prints" className="mt-3 inline-block text-sm text-ink/70 underline underline-offset-4 hover:text-ink">
+            Smaller budget? Signed paper prints from {formatAUD(PAPER_FROM)}
+          </a>
           <a href={enquireHref}
             className="mt-6 inline-block w-full border border-ink bg-ink px-6 py-4 text-center text-xs uppercase tracking-widest2 text-paper transition hover:bg-transparent hover:text-ink">
             Enquire to purchase

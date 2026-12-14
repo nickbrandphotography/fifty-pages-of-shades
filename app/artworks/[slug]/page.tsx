@@ -10,6 +10,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import NitaNote from "@/components/NitaNote";
 import JournalLinks from "@/components/JournalLinks";
 import JsonLd from "@/components/JsonLd";
+import PaperPrints from "@/components/PaperPrints";
+import { paperOptions, PAPER } from "@/lib/paperPrints";
 import { site } from "@/lib/site";
 import { applyLive } from "@/lib/live";
 
@@ -44,7 +46,8 @@ export default async function ArtworkPage({ params }: { params: Promise<{ slug: 
   if (!a) notFound();
   const coll = getCollection(a.collection);
   const [w, h] = a.size.replace(/ cm/, "").split(" x ").map((n) => parseInt(n));
-  const prices = pricingFor(a).map((p) => p.price);
+  const paper = paperOptions(a);
+  const prices = [...pricingFor(a).map((p) => p.price), ...paper.filter((o) => o.remaining > 0).map((o) => o.price)];
   const schema = {
     "@context": "https://schema.org", "@type": ["VisualArtwork", "Product"], name: a.title,
     url: `${site.url}/artworks/${a.slug}/`, sku: a.slug,
@@ -102,6 +105,9 @@ export default async function ArtworkPage({ params }: { params: Promise<{ slug: 
           }))} />
       </div>
 
+      <PaperPrints title={a.title} options={paper} paper={PAPER.paper} framingNote={PAPER.framingNote}
+        shippingAU={PAPER.shippingAU} artistProofs={PAPER.artistProofs} />
+
       {mockupsFor(a.slug).length > 0 && (
         <section className="mt-20 border-t border-line pt-12" aria-labelledby="in-a-room">
           <div className="eyebrow mb-3">In a room</div>
@@ -140,7 +146,8 @@ export default async function ArtworkPage({ params }: { params: Promise<{ slug: 
               ["Edition", `${a.editionSize} (numbered, certified)`],
               ["Dimensions", `${a.size} (custom sizes available)`],
               ["Framing", "Oak shadow frame (10 mm), or no frame / black / oak / white floating frame"],
-              ["From", formatAUD(fromPrice(a))],
+              ["From", `${formatAUD(fromPrice(a))} on canvas · ${formatAUD(Math.min(...paper.map((o) => o.price)))} paper print`],
+              ["Paper prints", `A4, A3 and A2, signed and numbered, editions of ${paper.map((o) => o.edition).join(", ")}`],
               ["Authenticity", "Signed Certificate of Authenticity + provenance record"],
               ["Suited to", "Residences, boutique hotels, corporate reception and workspaces, hotel lobbies and corridors"],
             ].map(([k, v]) => (

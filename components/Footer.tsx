@@ -2,7 +2,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 
 const cols: { head: string; links: [string, string][] }[] = [
-  { head: "Explore", links: [["Works", "/artworks"], ["Collections", "/collections"], ["The Book", "/book"], ["Large Scale Art", "/large-scale-art"], ["Journal", "/journal"]] },
+  { head: "Explore", links: [["Works", "/artworks"], ["Paper Prints", "/prints"], ["Collections", "/collections"], ["The Book", "/book"], ["Large Scale Art", "/large-scale-art"], ["Journal", "/journal"]] },
   { head: "Trade", links: [["Designer Program", "/for-designers"], ["Corporate Art", "/for-designers/corporate-art"], ["Commissions", "/commissions"], ["Collection PDF", "/Fifty-Pages-of-Shades-Nick-Brand-Collection.pdf"]] },
   { head: "Collectors", links: [["Collector Guide", "/collectors/collector-guide"], ["Investment", "/collectors/investment-in-photographic-art"], ["FAQ", "/resources/faq"], ["Shipping", "/shipping"], ["Glossary", "/resources/glossary"]] },
   { head: "Studio", links: [["About", "/about"], ["Visit", "/about/exhibitions"], ["Instagram", "https://www.instagram.com/fiftypagesofshades/"], ["Contact", "/contact"]] },
@@ -16,8 +16,8 @@ export default function Footer() {
         <div className="md:col-span-2">
           <div className="font-serif text-2xl">Fifty Pages of Shades</div>
           <p className="mt-3 max-w-sm text-sm text-ink/60">
-            Black-and-white fine art photography of the human form by Nick Brand. Limited editions on framed canvas,
-            custom sizes, Australia-wide and worldwide delivery.
+            Black-and-white fine art photography of the human form by Nick Brand. Limited editions on framed canvas
+            and signed paper prints, Australia-wide and worldwide delivery.
           </p>
           <p className="mt-4 max-w-sm text-sm text-ink/60">
             <span className="text-ink/80">Now showing at <a href={n.url} className="underline">{n.name}</a></span><br />

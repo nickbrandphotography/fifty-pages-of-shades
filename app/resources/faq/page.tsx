@@ -28,7 +28,8 @@ const groups: { title: string; items: { q: string; a: string }[] }[] = [
   ]},
   { title: "Buying, pricing and delivery", items: [
     { q: "What sizes are available, and how does the price change?", a: "Every work is offered in seven sizes. Square works range from 60 x 60 cm to 200 x 200 cm, landscape works from 90 x 60 cm up to 300 x 200 cm, and portrait works in the same sizes stood upright. The price scales with the size, and a floating frame adds a further amount. Bespoke dimensions are available on request." },
-    { q: "How much do the works cost?", a: "Prices are shown on each work and start from $750, with the final price set by the size and frame you choose." },
+    { q: "How much do the works cost?", a: "Canvas works start from $750, with the final price set by the size and frame you choose. Signed paper prints of every work start from $150." },
+    { q: "Do you sell smaller or more affordable prints?", a: "Yes. Every photograph is available as a signed, numbered paper print in A4, A3 and A2, each size its own small edition (25, 15 and 10 per work). They start from $150 unframed and fit a standard frame with a mat. See the paper prints page." },
     { q: "How do I buy or enquire?", a: "Send an enquiry from any work. The studio replies personally, usually within one business day, to confirm price, reserve a piece, or answer questions." },
     { q: "Where can I see the work in person in Sydney?", a: "Fifty Pages of Shades is showing at NITA Gallery, 68 Campbell Street, Surry Hills, Sydney. It is open Tuesday and Wednesday 10am to 6pm, Thursday 10am to 8pm, Friday 10am to 6pm, Saturday 10am to 3pm, and by appointment any day. See the exhibitions page for details." },
     { q: "Do you ship internationally?", a: "Yes. Rolled canvas ships within Australia from $19, and framed and international orders are quoted before you pay. See the shipping page for details." },

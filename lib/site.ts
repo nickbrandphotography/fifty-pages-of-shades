@@ -27,6 +27,7 @@ export const site = {
   },
   nav: [
     { label: "Works", href: "/artworks" },
+    { label: "Prints", href: "/prints" },
     { label: "Book", href: "/book" },
     { label: "Visit", href: "/about/exhibitions" },
     { label: "Trade", href: "/for-designers" },

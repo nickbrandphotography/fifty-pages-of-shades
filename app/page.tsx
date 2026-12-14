@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { altFor, featured, artworks } from "@/lib/catalog";
+import { altFor, featured, artworks, formatAUD } from "@/lib/catalog";
+import { PAPER_FROM } from "@/lib/paperPrints";
 import ArtworkCard from "@/components/ArtworkCard";
 import { articles } from "@/lib/journal";
 import { applyLive } from "@/lib/live";
@@ -24,6 +25,7 @@ export default async function Home() {
             <Link href="/collections" className="border border-ink bg-ink px-6 py-3 text-xs uppercase tracking-widest2 text-paper transition hover:bg-transparent hover:text-ink">View the Collections</Link>
             <Link href="/artworks" className="border border-line px-6 py-3 text-xs uppercase tracking-widest2 text-ink/70 transition hover:border-ink hover:text-ink">Available Works</Link>
           </div>
+          <Link href="/prints" className="mt-5 inline-block text-sm text-ink/60 underline underline-offset-4 hover:text-ink">Signed paper prints from {formatAUD(PAPER_FROM)}</Link>
         </div>
         <div className="flex justify-center reveal">
           <Image src={hero.image} alt={altFor(hero)}

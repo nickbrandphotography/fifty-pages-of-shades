@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { PAPER } from "@/lib/paperPrints";
+import { formatAUD } from "@/lib/catalog";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Shipping and Delivery",
-  description: "Shipping rates for Fifty Pages of Shades: rolled canvas from $19 within Australia, framed works and international orders quoted before you pay.",
+  description: "Shipping for Fifty Pages of Shades: paper prints and rolled canvas from $19 within Australia; framed works and international orders quoted before you pay.",
 };
 
 // Rates agreed with Nick, 13 Dec 2026, from the Australia Post and Sendle research.
@@ -59,6 +61,15 @@ export default function ShippingPage() {
           Prices are in Australian dollars. Works up to 80 cm on the short side travel by Australia
           Post. Larger tubes go by courier. Works over 150 cm on the short side are too long for a standard courier, so
           we arrange the best freight option and quote it to you first.
+        </p>
+      </section>
+
+      <section id="paper" className="mt-16 scroll-mt-24 border-t border-line pt-10" aria-labelledby="paper-h">
+        <h2 id="paper-h" className="font-serif text-3xl">Paper prints, within Australia</h2>
+        <p className="mt-3 max-w-2xl text-ink/60">
+          A flat <span className="font-serif text-lg text-ink">{formatAUD(PAPER.shippingAU)}</span> for any paper print, tracked
+          with Australia Post. A4 and A3 prints travel flat in a rigid mailer; A2 prints are rolled in a tube.
+          See <Link href="/prints/" className="underline">paper prints</Link>.
         </p>
       </section>
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Artwork, altFor, fromPrice, formatAUD, editionLabel } from "@/lib/catalog";
+import { paperFrom } from "@/lib/paperPrints";
 
 export default function ArtworkCard({ a }: { a: Artwork }) {
   return (
@@ -20,6 +21,7 @@ export default function ArtworkCard({ a }: { a: Artwork }) {
         )}
         <div className="mt-2 text-xs text-ink/50">{a.size} · {editionLabel(a)}</div>
         <div className="mt-1 text-sm text-ink/70">From {formatAUD(fromPrice(a))}</div>
+        {paperFrom(a) !== null && <div className="text-xs text-ink/50">Paper prints from {formatAUD(paperFrom(a)!)}</div>}
       </div>
     </Link>
   );
