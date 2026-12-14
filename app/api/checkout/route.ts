@@ -13,7 +13,9 @@ export async function POST(req: Request) {
   if (!shopifyConfigured) return NextResponse.json({ ok: false, error: "not-configured" }, { status: 503 });
   if (!/^[a-z0-9-]+$/.test(slug) || !/^A[0-9]$/.test(sheet)) return NextResponse.json({ ok: false, error: "bad-request" }, { status: 400 });
   try {
-    const v = (await paperStock(slug))?.[sheet];
+    const stock = await paperStock(slug);
+    if (!stock) return NextResponse.json({ ok: false, error: "not-found" }, { status: 404 });
+    const v = stock[sheet];
     if (!v || !v.available) return NextResponse.json({ ok: false, error: "sold-out" }, { status: 409 });
     return NextResponse.json({ ok: true, url: await checkoutFor(v.variantId) });
   } catch (err) {
