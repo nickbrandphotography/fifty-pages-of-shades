@@ -105,7 +105,7 @@ export default async function ArtworkPage({ params }: { params: Promise<{ slug: 
           }))} />
       </div>
 
-      <PaperPrints title={a.title} options={paper} paper={PAPER.paper} framingNote={PAPER.framingNote}
+      <PaperPrints slug={a.slug} title={a.title} options={paper} paper={PAPER.paper} framingNote={PAPER.framingNote}
         shippingAU={PAPER.shippingAU} artistProofs={PAPER.artistProofs} />
 
       {mockupsFor(a.slug).length > 0 && (
