@@ -23,7 +23,7 @@ const benefits: [string, string][] = [
 const faqs = [
   { q: "Do you offer trade pricing for interior designers and architects?", a: "Yes. Preferred pricing is available to approved interior designers, architects, developers and art consultants. Apply for a trade account and the studio will confirm." },
   { q: "Can the art be made to a specific size, frame or palette?", a: "Yes. Because the work is printed on canvas, almost any dimension is possible, with no frame (gallery wrap) or a black, natural oak or white floating frame. The work is black and white, so it sits with any palette." },
-  { q: "Do you supply for hospitality, corporate and healthcare projects?", a: "Yes. See the pages for corporate art and healthcare art. Multi-site and cohesive schemes are possible, including the same image scaled across spaces." },
+  { q: "Do you supply for hospitality and corporate projects?", a: "Yes. See the corporate art page. Multi-site and cohesive schemes are possible, including the same image scaled across spaces." },
   { q: "Is the work delivered ready to hang?", a: "Yes. Every work arrives gallery-framed and wired, delivered across Australia, and worldwide on request." },
   { q: "Can I see the work in person before specifying it?", a: "Yes. Fifty Pages of Shades is showing at NITA Gallery, 68 Campbell Street, Surry Hills, Sydney. Private viewings for designers and their clients can be arranged." },
 ];
@@ -72,8 +72,7 @@ export default function ForDesignersPage() {
         <Faq items={faqs} />
       </div>
       <p className="mt-10 text-sm text-ink/60">
-        Also see <Link href="/for-designers/corporate-art/" className="underline">corporate art</Link>,{" "}
-        <Link href="/healthcare-art/" className="underline">healthcare art</Link> and{" "}
+        Also see <Link href="/for-designers/corporate-art/" className="underline">corporate art</Link> and{" "}
         <Link href="/large-scale-art/" className="underline">large scale art</Link>.
       </p>
       <NitaNote audience="Designers are welcome to bring clients to see the work at scale." />

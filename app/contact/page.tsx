@@ -36,8 +36,7 @@ export default function ContactPage() {
           </div>
           <p className="mt-8 max-w-md text-sm text-ink/60">
             Looking for something specific? See the <Link href="/for-designers/" className="underline">interior designer trade program</Link>,{" "}
-            <Link href="/for-designers/corporate-art/" className="underline">corporate art</Link>,{" "}
-            <Link href="/healthcare-art/" className="underline">art for hospitals and healthcare</Link> or{" "}
+            <Link href="/for-designers/corporate-art/" className="underline">corporate art</Link> or{" "}
             <Link href="/commissions/" className="underline">commissions</Link>, or read the <Link href="/resources/faq/" className="underline">FAQ</Link>.
           </p>
         </div>

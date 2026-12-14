@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: true,
+  // The healthcare page was removed (Dec 2026); send old links and search results to corporate art.
+  async redirects() {
+    return [{ source: "/healthcare-art", destination: "/for-designers/corporate-art/", permanent: true }];
+  },
   images: {
     // Vercel's Image Optimization is not used: the free plan's 5,000 monthly
     // transformations ran out (Dec 2026) and further images then fail to load.

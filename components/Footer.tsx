@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 const cols: { head: string; links: [string, string][] }[] = [
   { head: "Explore", links: [["Works", "/artworks"], ["Collections", "/collections"], ["The Book", "/book"], ["Large Scale Art", "/large-scale-art"], ["Journal", "/journal"]] },
-  { head: "Trade", links: [["Designer Program", "/for-designers"], ["Corporate Art", "/for-designers/corporate-art"], ["Healthcare Art", "/healthcare-art"], ["Commissions", "/commissions"], ["Collection PDF", "/Fifty-Pages-of-Shades-Nick-Brand-Collection.pdf"]] },
+  { head: "Trade", links: [["Designer Program", "/for-designers"], ["Corporate Art", "/for-designers/corporate-art"], ["Commissions", "/commissions"], ["Collection PDF", "/Fifty-Pages-of-Shades-Nick-Brand-Collection.pdf"]] },
   { head: "Collectors", links: [["Collector Guide", "/collectors/collector-guide"], ["Investment", "/collectors/investment-in-photographic-art"], ["FAQ", "/resources/faq"], ["Shipping", "/shipping"], ["Glossary", "/resources/glossary"]] },
   { head: "Studio", links: [["About", "/about"], ["Visit", "/about/exhibitions"], ["Instagram", "https://www.instagram.com/fiftypagesofshades/"], ["Contact", "/contact"]] },
 ];

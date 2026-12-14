@@ -16,7 +16,7 @@ const n = site.nita;
 const faqs = [
   { q: "Where can I see Fifty Pages of Shades in Sydney?", a: `Fifty Pages of Shades by Nick Brand is showing at ${n.name}, ${n.street}, ${n.suburb} ${n.region} ${n.postcode}.` },
   { q: "What are the opening hours?", a: `${n.name} is open ${n.hours}.` },
-  { q: "Can I arrange a private viewing for a project?", a: `Yes. Interior designers, architects, corporate and healthcare buyers and collectors can arrange a time, including outside the usual hours. Call Nick on ${n.phone} or write to ${site.email}.` },
+  { q: "Can I arrange a private viewing for a project?", a: `Yes. Interior designers, architects, corporate buyers and collectors can arrange a time, including outside the usual hours. Call Nick on ${n.phone} or write to ${site.email}.` },
   { q: "Is parking available near the gallery?", a: "Parking is difficult nearby. Central and Museum stations are close, and there is a car park across the road." },
 ];
 
@@ -83,14 +83,13 @@ export default function Exhibitions() {
         <div>
           <h2 className="font-serif text-3xl">Private viewings</h2>
           <p className="mt-3 text-sm leading-relaxed text-ink/65">
-            Specifying for a client, a workplace or a healthcare space? See the work at full scale and talk it through with
+            Specifying for a client, a workplace or a hotel? See the work at full scale and talk it through with
             Nick. Call <a href={`tel:${n.phoneIntl}`} className="underline">{n.phone}</a> or write to{" "}
             <a href={`mailto:${site.email}`} className="underline">{site.email}</a>.
           </p>
           <p className="mt-3 text-sm text-ink/65">
             <Link href="/for-designers/" className="underline">Trade program</Link> ·{" "}
-            <Link href="/for-designers/corporate-art/" className="underline">Corporate art</Link> ·{" "}
-            <Link href="/healthcare-art/" className="underline">Healthcare art</Link>
+            <Link href="/for-designers/corporate-art/" className="underline">Corporate art</Link>
           </p>
         </div>
       </section>

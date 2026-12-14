@@ -47,7 +47,7 @@ export default function CorporateArt() {
         <Faq items={faqs} />
       </div>
       <p className="mt-10 text-sm text-ink/60">
-        Also see <Link href="/healthcare-art/" className="underline">art for hospitals and healthcare spaces</Link> and the{" "}
+        Also see the <Link href="/large-scale-art/" className="underline">large-scale works</Link> and the{" "}
         <Link href="/for-designers/" className="underline">trade program</Link>.
       </p>
       <NitaNote audience="Facilities and workplace teams are welcome to see the work at full scale before choosing." />

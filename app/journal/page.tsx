@@ -18,13 +18,12 @@ export default function JournalIndex() {
       <p className="mt-4 max-w-2xl text-ink/60">Essays and guides on the work, collecting fine art photography, and living with art.</p>
       <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink/60">
         The journal is written by Nick Brand, a Sydney fine-art photographer, for people who are new to collecting, for interior
-        designers and architects choosing art for a client, and for corporate and healthcare teams planning a space. For quick
+        designers and architects choosing art for a client, and for corporate and hospitality teams planning a space. For quick
         answers see the <Link href="/resources/faq/" className="underline">FAQ</Link> and the{" "}
         <Link href="/resources/glossary/" className="underline">glossary</Link>; for buying advice read the{" "}
         <Link href="/collectors/collector-guide/" className="underline">collector&apos;s guide</Link>; for projects see the{" "}
-        <Link href="/for-designers/" className="underline">trade program</Link>,{" "}
-        <Link href="/for-designers/corporate-art/" className="underline">corporate art</Link> and{" "}
-        <Link href="/healthcare-art/" className="underline">healthcare art</Link>. The work is showing at{" "}
+        <Link href="/for-designers/" className="underline">trade program</Link> and{" "}
+        <Link href="/for-designers/corporate-art/" className="underline">corporate art</Link>. The work is showing at{" "}
         <Link href="/about/exhibitions/" className="underline">NITA Gallery in Surry Hills, Sydney</Link>.
       </p>
       <div className="mt-14 max-w-3xl divide-y divide-line border-t border-line">

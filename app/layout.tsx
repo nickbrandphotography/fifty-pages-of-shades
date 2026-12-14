@@ -34,7 +34,7 @@ const orgSchema = {
   email: site.email,
   sameAs: site.sameAs,
   areaServed: [{ "@type": "Country", name: "Australia" }, { "@type": "Place", name: "Worldwide" }],
-  knowsAbout: ["Fine art photography", "Abstract photography", "Black-and-white photography", "Limited edition art", "Art for interiors", "Corporate art", "Healthcare art"],
+  knowsAbout: ["Fine art photography", "Abstract photography", "Black-and-white photography", "Limited edition art", "Art for interiors", "Corporate art"],
   contactPoint: { "@type": "ContactPoint", contactType: "sales", email: site.email, areaServed: "AU", availableLanguage: "English" },
   location: {
     "@type": "ArtGallery", name: site.nita.name, url: site.nita.url,

@@ -18,7 +18,7 @@ export default async function Home() {
           <h1 className="font-serif text-5xl leading-[1.05] md:text-6xl">Form, abstracted.<br />The body as landscape.</h1>
           <p className="mt-6 max-w-md text-ink/60">
             Black-and-white abstract photographic art in limited editions by Sydney photographer Nick Brand — for collectors,
-            interior designers, corporate and healthcare spaces. Now showing at NITA Gallery, Surry Hills.
+            interior designers and corporate spaces. Now showing at NITA Gallery, Surry Hills.
           </p>
           <div className="mt-8 flex gap-3">
             <Link href="/collections" className="border border-ink bg-ink px-6 py-3 text-xs uppercase tracking-widest2 text-paper transition hover:bg-transparent hover:text-ink">View the Collections</Link>
@@ -145,11 +145,11 @@ export default async function Home() {
           <Link href="/for-designers" className="mt-6 inline-block text-xs uppercase tracking-widest2 text-ink/70 hover:text-ink">Explore the Trade Program →</Link>
         </div>
         <div className="border border-line p-10">
-          <h3 className="font-serif text-3xl">For Corporate &amp; Healthcare</h3>
-          <p className="mt-3 text-ink/60">Calm, abstract black-and-white art for offices, hospitals and clinics. Custom sizes, no glass, delivered ready to hang.</p>
+          <h3 className="font-serif text-3xl">For Corporate &amp; Hospitality</h3>
+          <p className="mt-3 text-ink/60">Calm, abstract black-and-white art for offices, hotels and restaurants. Custom sizes, no glass, delivered ready to hang.</p>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/for-designers/corporate-art" className="inline-block text-xs uppercase tracking-widest2 text-ink/70 hover:text-ink">Corporate art →</Link>
-            <Link href="/healthcare-art" className="inline-block text-xs uppercase tracking-widest2 text-ink/70 hover:text-ink">Healthcare art →</Link>
+            <Link href="/large-scale-art" className="inline-block text-xs uppercase tracking-widest2 text-ink/70 hover:text-ink">Large-scale art →</Link>
           </div>
         </div>
       </section>

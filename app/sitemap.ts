@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date(LAST_MODIFIED);
   // Placeholder pages are noindex until they hold real entries, so they stay out of the sitemap too.
   const fixed = [
-    "", "/collections", "/artworks", "/book", "/view-on-your-wall","/large-scale-art", "/for-designers", "/for-designers/corporate-art", "/healthcare-art",
+    "", "/collections", "/artworks", "/book", "/view-on-your-wall","/large-scale-art", "/for-designers", "/for-designers/corporate-art",
     "/commissions", "/collectors/collector-guide", "/collectors/investment-in-photographic-art", "/resources/faq",
     "/resources/glossary", "/journal", "/about", "/about/exhibitions", "/contact", "/shipping",
     ...(press.length ? ["/about/press"] : []),
@@ -21,7 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   // Images shown on the fixed pages (artwork photos are listed under their own pages below).
   const pageImages: Record<string, string[]> = { "/about": [`${site.url}/about/nick-brand.jpg`] };
-  const priority = (p: string) => (p === "" ? 1 : ["/for-designers", "/for-designers/corporate-art", "/healthcare-art", "/artworks", "/about/exhibitions"].includes(p) ? 0.8 : 0.7);
+  const priority = (p: string) => (p === "" ? 1 : ["/for-designers", "/for-designers/corporate-art", "/artworks", "/about/exhibitions"].includes(p) ? 0.8 : 0.7);
   return [
     ...fixed.map((p) => ({ url: `${site.url}${p}/`, lastModified, changeFrequency: "monthly" as const, priority: priority(p), ...(pageImages[p] ? { images: pageImages[p] } : {}) })),
     // Each artwork page lists its photograph and its room mock-ups, so Google Images finds them all.

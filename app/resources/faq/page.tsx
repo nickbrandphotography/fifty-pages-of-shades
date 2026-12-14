@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const groups: { title: string; items: { q: string; a: string }[] }[] = [
   { title: "About the work", items: [
     { q: "What is Fifty Pages of Shades?", a: "Fifty Pages of Shades is a collection of contemporary black-and-white abstract photographic art by Sydney photographer Nick Brand, exploring form, texture, light and shadow. Each work is a limited edition of 50 on framed canvas." },
-    { q: "Is the work explicit?", a: "No. The images are entirely non-explicit and often surprisingly difficult to interpret. They sit between abstract photography and contemporary fine art, and suit homes, hotels, offices and healthcare spaces." },
+    { q: "Is the work explicit?", a: "No. The images are entirely non-explicit and often surprisingly difficult to interpret. They sit between abstract photography and contemporary fine art, and suit homes, hotels, offices and restaurants." },
     { q: "What is abstract photographic art?", a: "Photography made for its formal qualities — light, line, tone and texture — rather than to depict a recognisable subject." },
     { q: "Why black and white?", a: "Monochrome removes the distraction of colour, leaving light, shadow, line and texture — which lets the body read as pure form." },
   ]},
@@ -35,7 +35,6 @@ const groups: { title: string; items: { q: string; a: string }[] }[] = [
   ]},
   { title: "Trade and commissions", items: [
     { q: "Do you offer trade pricing for designers?", a: "Yes, for approved interior designers, architects, developers and art consultants. Apply for a trade account." },
-    { q: "Do you supply art for hospitals and healthcare facilities?", a: "Yes. The work is abstract black-and-white canvas with no glass front, in custom sizes. See the healthcare art page, or send us your facility's requirements." },
     { q: "Can I commission a bespoke work?", a: "Yes. Nick accepts a limited number of commissions each year, created within the abstract black-and-white language of the work." },
   ]},
 ];

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const paths: { head: string; body: string; href: string; cta: string }[] = [
   { head: "Private Collectors", body: "Discover available works, editions and collecting information.", href: "/artworks/", cta: "Explore available artworks" },
   { head: "Interior Designers & Architects", body: "Trade pricing, custom dimensions and project-specific selections.", href: "/for-designers/", cta: "Explore the designer programme" },
-  { head: "Corporate, Hospitality & Healthcare", body: "Coordinated selections, large-scale works and commercial commissions.", href: "/for-designers/corporate-art/", cta: "Explore commercial artwork" },
+  { head: "Corporate & Hospitality", body: "Coordinated selections, large-scale works and commercial commissions.", href: "/for-designers/corporate-art/", cta: "Explore commercial artwork" },
 ];
 
 export default async function CollectionsPage() {
@@ -107,7 +107,7 @@ export default async function CollectionsPage() {
         <h2 className="font-serif text-4xl">Artwork for designers, architects and commercial projects</h2>
         <p className="mt-5 text-ink/65">
           The studio works directly with interior designers, architects, art consultants, developers and commercial clients,
-          including <Link href="/healthcare-art/" className="underline">hospitals and healthcare facilities</Link>.
+          including hotels, restaurants and workplaces.
         </p>
         <ul className="mt-5 list-disc space-y-1 pl-5 text-ink/65">
           <li>Preferred trade pricing</li>

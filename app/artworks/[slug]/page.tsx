@@ -74,7 +74,7 @@ export default async function ArtworkPage({ params }: { params: Promise<{ slug: 
     width: { "@type": "QuantitativeValue", value: w, unitCode: "CMT" },
     height: { "@type": "QuantitativeValue", value: h, unitCode: "CMT" },
     isAccessibleForFree: false,
-    audience: { "@type": "Audience", audienceType: "Art collectors, interior designers, architects, corporate and healthcare buyers" },
+    audience: { "@type": "Audience", audienceType: "Art collectors, interior designers, architects and corporate buyers" },
   };
   const crumbs = {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -142,7 +142,7 @@ export default async function ArtworkPage({ params }: { params: Promise<{ slug: 
               ["Framing", "Oak shadow frame (10 mm), or no frame / black / oak / white floating frame"],
               ["From", formatAUD(fromPrice(a))],
               ["Authenticity", "Signed Certificate of Authenticity + provenance record"],
-              ["Suited to", "Residences, boutique hotels, corporate reception and workspaces, healthcare lobbies and corridors"],
+              ["Suited to", "Residences, boutique hotels, corporate reception and workspaces, hotel lobbies and corridors"],
             ].map(([k, v]) => (
               <div key={k} className="flex justify-between gap-6 py-3">
                 <dt className="text-ink/50">{k}</dt><dd className="text-right text-ink/80">{v}</dd>

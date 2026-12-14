@@ -6,7 +6,7 @@ export const site = {
   city: "Sydney, Australia",
   email: "studio@fiftypagesofshades.com",
   description:
-    "Limited-edition black-and-white art photography by Nick Brand, showing at NITA Gallery, Sydney. For collectors, designers, corporate and healthcare spaces.",
+    "Limited-edition black-and-white art photography by Nick Brand, showing at NITA Gallery, Sydney. For collectors, interior designers and corporate spaces.",
   sameAs: [
     "https://www.instagram.com/fiftypagesofshades/",
     "https://www.nickbrandphotography.com",
