@@ -11,9 +11,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date(LAST_MODIFIED);
   // Placeholder pages are noindex until they hold real entries, so they stay out of the sitemap too.
   const fixed = [
-    "", "/collections", "/artworks", "/view-on-your-wall","/large-scale-art", "/for-designers", "/for-designers/corporate-art", "/healthcare-art",
+    "", "/collections", "/artworks", "/book", "/view-on-your-wall","/large-scale-art", "/for-designers", "/for-designers/corporate-art", "/healthcare-art",
     "/commissions", "/collectors/collector-guide", "/collectors/investment-in-photographic-art", "/resources/faq",
-    "/resources/glossary", "/journal", "/about", "/about/exhibitions", "/contact",
+    "/resources/glossary", "/journal", "/about", "/about/exhibitions", "/contact", "/shipping",
     ...(press.length ? ["/about/press"] : []),
     ...(awards.length ? ["/about/awards-and-recognition"] : []),
     ...(testimonials.length ? ["/testimonials"] : []),

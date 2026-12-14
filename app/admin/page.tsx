@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { listArtworks, registerStoreEnabled } from "@/lib/register-store";
 import { listEnquiries } from "@/lib/enquiries";
+import { listSubscribers } from "@/lib/subscribers";
 import ArtworkRegister from "@/components/ArtworkRegister";
 import EnquiryList from "@/components/EnquiryList";
 import { listLinkStats } from "@/lib/tracking";
@@ -17,6 +18,7 @@ export default async function AdminPage() {
   const [records, enquiries] = registerStoreEnabled
     ? await Promise.all([listArtworks().catch(fail), listEnquiries().catch(fail)])
     : [[], []];
+  const subscribers = registerStoreEnabled ? await listSubscribers().catch(() => []) : [];
   const opens = registerStoreEnabled ? await listLinkStats().catch(() => []) : [];
   const fmt = (t: number) => t ? new Date(t).toLocaleString("en-AU", { timeZone: "Australia/Sydney", dateStyle: "medium", timeStyle: "short" }) : "—";
   if (!registerStoreEnabled) error = "Storage isn’t connected yet, so nothing can be saved. Connect the Upstash database to this project in Vercel → Storage, then redeploy.";
@@ -26,11 +28,26 @@ export default async function AdminPage() {
         <h1 className="font-serif text-3xl text-ink">Studio Admin</h1>
         <nav className="flex gap-4 text-sm text-ink/60">
           <a href="#enquiries" className="underline">Enquiries ({enquiries.filter(e => e.status === "new").length} new)</a>
+          <a href="#subscribers" className="underline">Email list ({subscribers.length})</a>
           <a href="#register" className="underline">Artwork Register ({records.length})</a>
           <a href="#opens" className="underline">PDF opens ({opens.length})</a>
         </nav>
       </header>
       <div id="enquiries"><EnquiryList initial={enquiries} /></div>
+      <section id="subscribers" className="mt-14">
+        <h2 className="font-serif text-2xl text-ink">Email list ({subscribers.length})</h2>
+        <p className="mt-1 text-sm text-ink/60">guess = the monthly answer · book = book waitlist · prints = prints launch. Copy the box below into your email tool.</p>
+        <textarea readOnly rows={3} className="mt-3 w-full border border-line p-2 text-xs"
+          value={subscribers.map(s => s.email).join(", ")} />
+        <table className="mt-3 w-full text-left text-sm">
+          <thead className="text-ink/50"><tr><th className="py-1">Email</th><th>Lists</th><th>Signed up on</th><th>Joined</th></tr></thead>
+          <tbody>
+            {subscribers.map(s => (
+              <tr key={s.email} className="border-t border-line"><td className="py-1">{s.email}</td><td>{s.lists}</td><td>{s.page}</td><td>{fmt(s.createdAt)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
       <div id="register" className="mt-14">
         <h2 className="font-serif text-2xl text-ink">Artwork Register</h2>
         <ArtworkRegister initial={records} thumbs={{}} error={error} published={published as PublishedState} />
