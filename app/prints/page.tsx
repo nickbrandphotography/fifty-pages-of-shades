@@ -21,6 +21,7 @@ const faqs = [
   { q: "Why does the price go up?", a: "Each size starts at a launch price. Once half of that size's edition has sold, the price for the remaining prints steps up, so the earliest buyers pay the least." },
   { q: "Will the photograph be cropped to fit the paper?", a: "Never. A4, A3 and A2 are a different shape from the photographs, so each one is printed at its true shape with a white border. That border suits a standard frame with a mat." },
   { q: "How do I frame a paper print?", a: "Each sheet is a standard A size, so it fits off-the-shelf A4, A3 or A2 frames, or a larger frame with a mat. We can also frame it for you; ask when you enquire." },
+  { q: "How do I buy one?", a: "Open any work, choose a size under Paper prints and press Buy now. Checkout is secure and run by Shopify, with card, Apple Pay, Google Pay or PayPal. Each print is then made, signed and numbered for you and sent with tracking. Questions first? Use the enquiry link beside the button." },
   { q: "How are they delivered?", a: `${formatAUD(PAPER.shippingAU)} anywhere in Australia, tracked. A4 and A3 travel flat in a rigid mailer, A2 rolled in a tube. International delivery is quoted before you pay.` },
 ];
 
