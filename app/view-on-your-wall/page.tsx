@@ -7,7 +7,7 @@ import { applyLive } from "@/lib/live";
 export const metadata: Metadata = {
   title: "View on Your Wall",
   description:
-    "Photograph your wall and see any Fifty Pages of Shades work on it at true size. Shown in the oak shadow frame, or try canvas or paper in other frames, with live pricing.",
+    "Photograph your wall and see any Fifty Pages of Shades work on it at true size, in the oak shadow frame or other frames, with live pricing.",
 };
 
 export default async function ViewOnYourWallPage() {

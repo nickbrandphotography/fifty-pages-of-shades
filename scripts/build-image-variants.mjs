@@ -16,6 +16,7 @@ import sharp from 'sharp';
 
 export const WIDTHS = [128, 384, 640, 1080, 1920];
 const QUALITY = 80;
+const META_MIN_WIDTH = 640;
 const ROOT = path.resolve('public');
 const OUT = path.join(ROOT, '_img');
 const EXT = /\.(jpe?g|png|webp)$/i;
@@ -55,9 +56,11 @@ async function work(src) {
   await mkdir(path.dirname(stale[0][1]), { recursive: true });
   const input = sharp(src, { failOn: 'none' }).rotate();
   for (const [w, out] of stale) {
-    await input
-      .clone()
-      .resize({ width: w, withoutEnlargement: true })
+    let img = input.clone().resize({ width: w, withoutEnlargement: true });
+    // Copies 640 px and wider keep the creator, copyright and caption written by
+    // embed-image-metadata (about 3 KB); the small thumbnails stay lean.
+    if (w >= META_MIN_WIDTH) img = img.withMetadata();
+    await img
       .webp({ quality: QUALITY })
       .toFile(out);
     made++;

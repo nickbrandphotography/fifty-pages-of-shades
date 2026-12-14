@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { artworks } from "@/lib/catalog";
+import { mockupsFor } from "@/lib/mockups";
 import { articles } from "@/lib/journal";
 import { press, awards, testimonials } from "@/lib/authority";
 import { site, LAST_MODIFIED } from "@/lib/site";
@@ -18,10 +19,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(awards.length ? ["/about/awards-and-recognition"] : []),
     ...(testimonials.length ? ["/testimonials"] : []),
   ];
+  // Images shown on the fixed pages (artwork photos are listed under their own pages below).
+  const pageImages: Record<string, string[]> = { "/about": [`${site.url}/about/nick-brand.jpg`] };
   const priority = (p: string) => (p === "" ? 1 : ["/for-designers", "/for-designers/corporate-art", "/healthcare-art", "/artworks", "/about/exhibitions"].includes(p) ? 0.8 : 0.7);
   return [
-    ...fixed.map((p) => ({ url: `${site.url}${p}/`, lastModified, changeFrequency: "monthly" as const, priority: priority(p) })),
-    ...artworks.map((a) => ({ url: `${site.url}/artworks/${a.slug}/`, lastModified, changeFrequency: "monthly" as const, priority: 0.6 })),
+    ...fixed.map((p) => ({ url: `${site.url}${p}/`, lastModified, changeFrequency: "monthly" as const, priority: priority(p), ...(pageImages[p] ? { images: pageImages[p] } : {}) })),
+    // Each artwork page lists its photograph and its room mock-ups, so Google Images finds them all.
+    ...artworks.map((a) => ({
+      url: `${site.url}/artworks/${a.slug}/`, lastModified, changeFrequency: "monthly" as const, priority: 0.6,
+      images: [a.image, ...mockupsFor(a.slug).map((m) => m.image)].map((src) => `${site.url}${src}`),
+    })),
     ...articles.map((a) => ({ url: `${site.url}/journal/${a.slug}/`, lastModified: new Date(a.date), changeFrequency: "monthly" as const, priority: 0.5 })),
   ];
 }

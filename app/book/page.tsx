@@ -6,8 +6,8 @@ import SignupForm from "@/components/SignupForm";
 import { featured, altFor } from "@/lib/catalog";
 
 export const metadata: Metadata = {
-  title: "The Book: Fifty Pages of Shades by Nick Brand",
-  description: "Fifty Pages of Shades is becoming a book: black-and-white photographs of one woman, made with one light, by Sydney photographer Nick Brand. Join the waitlist for first access to the preorder.",
+  title: { absolute: "The Book by Nick Brand | Fifty Pages of Shades" },
+  description: "Fifty Pages of Shades is becoming a book: black-and-white photographs made with one light by Sydney photographer Nick Brand. Join the waitlist.",
 };
 
 const editions = [

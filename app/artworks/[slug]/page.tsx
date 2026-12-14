@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { mockupsFor } from "@/lib/mockups";
-import { artworks, getArtwork, getCollection, related, pricingFor, sizesFor, frames, editionLabel, formatAUD, fromPrice } from "@/lib/catalog";
+import { artworks, getArtwork, getCollection, related, pricingFor, sizesFor, frames, editionLabel, formatAUD, fromPrice, altFor } from "@/lib/catalog";
 import ArtworkExperience from "@/components/ArtworkExperience";
 import ArtworkCard from "@/components/ArtworkCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -32,7 +32,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: { absolute: title },
     description,
-    openGraph: { title: a.title, description, images: [a.image] },
+    openGraph: { title: a.title, description, images: [{ url: a.image, width: a.pixels.w, height: a.pixels.h, alt: altFor(a) }] },
+    twitter: { card: "summary_large_image", title: a.title, description, images: [{ url: a.image, alt: altFor(a) }] },
   };
 }
 
@@ -59,7 +60,17 @@ export default async function ArtworkPage({ params }: { params: Promise<{ slug: 
       areaServed: { "@type": "Country", name: "Australia" },
     },
     artform: "Photography", artMedium: a.medium, artworkSurface: "Canvas",
-    image: `${site.url}${a.image}`, description: a.description, inLanguage: "en-AU",
+    // An ImageObject with creator, credit and copyright lets Google Images show
+    // "Image credits" and the Licensable badge, which links to acquireLicensePage.
+    image: {
+      "@type": "ImageObject", contentUrl: `${site.url}${a.image}`, url: `${site.url}${a.image}`,
+      width: a.pixels.w, height: a.pixels.h, caption: altFor(a), name: a.title,
+      creator: { "@type": "Person", "@id": `${site.url}/#nick-brand`, name: "Nick Brand" },
+      creditText: "Nick Brand / Fifty Pages of Shades", copyrightNotice: "© Nick Brand. All rights reserved.",
+      acquireLicensePage: `${site.url}/contact/`,
+      thumbnailUrl: `${site.url}${a.thumb}`,
+    },
+    description: a.description, inLanguage: "en-AU",
     width: { "@type": "QuantitativeValue", value: w, unitCode: "CMT" },
     height: { "@type": "QuantitativeValue", value: h, unitCode: "CMT" },
     isAccessibleForFree: false,

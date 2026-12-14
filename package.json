@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "data": "node scripts/build-data.mjs",
-    "predev": "node scripts/build-image-variants.mjs",
+    "predev": "node scripts/embed-image-metadata.mjs && node scripts/build-image-variants.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/build-image-variants.mjs",
+    "prebuild": "node scripts/embed-image-metadata.mjs && node scripts/build-image-variants.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
